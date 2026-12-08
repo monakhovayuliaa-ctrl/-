@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ю 🎀 & А ⌚️ — Наш простір</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #0f1115;
+      color: #f4f5f7;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+  <div id="app" class="max-w-md mx-auto px-4 pt-5">
+    <!-- Шапка профілю пари -->
+    <header class="bg-[#181b22] border border-white/10 rounded-3xl p-4 mb-4 shadow-lg">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div>
+          <h1 class="text-lg font-bold tracking-tight">Ю 🎀 & А ⌚️</h1>
+          <p id="sync-status" class="text-xs text-amber-300">Підключення до Supabase...</p>
+        </div>
+        <div class="flex bg-[#0f1115] p-1 rounded-2xl border border-white/10">
+          <button id="role-y" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-pink-500 text-white">
+            Ю 🎀
+          </button>
+          <button id="role-a" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition text-zinc-400 hover:text-white">
+            А ⌚️
+          </button>
+        </div>
+      </div>
+
+      <!-- Вкладки розділів -->
+      <div id="tabs" class="flex gap-1.5 overflow-x-auto pb-1 text-xs font-medium">
+        <button type="button" data-tab="budget" class="tab-btn px-3 py-2 rounded-xl whitespace-nowrap bg-white text-black">Бюджет</button>
+        <button type="button" data-tab="shopping" class="tab-btn px-3 py-2 rounded-xl whitespace-nowrap bg-white/5 text-zinc-300">Покупки</button>
+        <button type="button" data-tab="menu" class="tab-btn px-3 py-2 rounded-xl whitespace-nowrap bg-white/5 text-zinc-300">Меню</button>
+        <button type="button" data-tab="travel" class="tab-btn px-3 py-2 rounded-xl whitespace-nowrap bg-white/5 text-zinc-300">Подорожі</button>
+        <button type="button" data-tab="wishlist" class="tab-btn px-3 py-2 rounded-xl whitespace-nowrap bg-white/5 text-zinc-300">Вішліст</button>
+        <button type="button" data-tab="habits" class="tab-btn px-3 py-2 rounded-xl whitespace-nowrap bg-white/5 text-zinc-300">Звички</button>
+      </div>
+    </header>
+
+    <!-- Блок додавання запису -->
+    <section class="bg-[#181b22] border border-white/10 rounded-3xl p-4 mb-4">
+      <div id="section-hint" class="text-xs text-zinc-400 mb-2.5">
+        Спільний розділ • Синхронізується між Ю 🎀 та А ⌚️
+      </div>
+      <form id="add-form" class="space-y-2.5">
+        <input
+          id="item-title"
+          type="text"
+          required
+          placeholder="Назва запису (наприклад: Продукти, Кава, Квитки...)"
+          class="w-full bg-[#0f1115] border border-white/10 rounded-2xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-pink-400"
+        />
+        <div id="extra-fields" class="grid grid-cols-2 gap-2">
+          <input
+            id="item-meta"
+            type="text"
+            placeholder="Сума (напр. 1200)"
+            class="bg-[#0f1115] border border-white/10 rounded-2xl px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-pink-400"
+          />
+          <select
+            id="item-kind"
+            class="bg-[#0f1115] border border-white/10 rounded-2xl px-3 py-2 text-sm text-white focus:outline-none focus:border-pink-400"
+          >
+            <option value="expense">Витрата (-)</option>
+            <option value="income">Надходження (+)</option>
+          </select>
+        </div>
+        <button
+          type="submit"
+          class="w-full bg-pink-500 hover:bg-pink-400 active:scale-[0.99] transition text-white font-semibold text-sm py-2.5 rounded-2xl"
+        >
+          Додати та синхронізувати
+        </button>
+      </form>
+    </section>
+
+    <!-- Підсумок / список -->
+    <section id="summary-box" class="mb-3"></section>
+    <ul id="items-list" class="space-y-2.5"></ul>
+  </div>
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const SUPABASE_URL = "https://zanvvamsfpcalffexsba.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_2bJ1Guu1tmSaa5mlJCusCg_sseBuvMv";
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    const ROLE_SECTIONS = ["wishlist", "habits"];
+    const SECTION_META = {
+      budget: { label: "Бюджет", shared: true, metaPlaceholder: "Сума (напр. 1200)", showKind: true },
+      shopping: { label: "Покупки", shared: true, metaPlaceholder: "Кількість / магазин", showKind: false },
+      menu: { label: "Меню", shared: true, metaPlaceholder: "День або прийом їжі", showKind: false },
+      travel: { label: "Подорожі", shared: true, metaPlaceholder: "Дата / місто / деталь", showKind: false },
+      wishlist: { label: "Вішліст", shared: false, metaPlaceholder: "Посилання або ціна", showKind: false },
+      habits: { label: "Звички", shared: false, metaPlaceholder: "Частота або ціль", showKind: false },
+    };
+
+    let currentRole = "Ю 🎀";
+    let currentTab = "budget";
+    let currentItems = [];
+    let realtimeChannel = null;
+
+    const statusEl = document.getElementById("sync-status");
+    const roleYBtn = document.getElementById("role-y");
+    const roleABtn = document.getElementById("role-a");
+    const hintEl = document.getElementById("section-hint");
+    const titleInput = document.getElementById("item-title");
+    const metaInput = document.getElementById("item-meta");
+    const kindSelect = document.getElementById("item-kind");
+    const formEl = document.getElementById("add-form");
+    const listEl = document.getElementById("items-list");
+    const summaryEl = document.getElementById("summary-box");
+
+    function getOwnerRoleValue() {
+      if (!ROLE_SECTIONS.includes(currentTab)) return "shared";
+      return currentRole === "Ю 🎀" ? "yulia" : "artem";
+    }
+
+    function updateUIControls() {
+      const isY = currentRole === "Ю 🎀";
+      roleYBtn.className = `px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
+        isY ? "bg-pink-500 text-white" : "text-zinc-400 hover:text-white"
+      }`;
+      roleABtn.className = `px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
+        !isY ? "bg-sky-500 text-white" : "text-zinc-400 hover:text-white"
+      }`;
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        const active = btn.dataset.tab === currentTab;
+        btn.className = `tab-btn px-3 py-2 rounded-xl whitespace-nowrap transition ${
+          active ? "bg-white text-black font-semibold" : "bg-white/5 text-zinc-300 hover:bg-white/10"
+        }`;
+      });
+
+      const meta = SECTION_META[currentTab];
+      metaInput.placeholder = meta.metaPlaceholder;
+      kindSelect.classList.toggle("hidden", !meta.showKind);
+      hintEl.textContent = meta.shared
+        ? `Спільний розділ «${meta.label}» • Синхронізується між Ю 🎀 та А ⌚️`
+        : `Особистий розділ «${meta.label}» • Активний профіль: ${currentRole}`;
+    }
+
+    function renderItems() {
+      summaryEl.innerHTML = "";
+      if (currentTab === "budget") {
+        let income = 0;
+        let expense = 0;
+        currentItems.forEach((it) => {
+          const val = parseFloat(String(it.meta || "0").replace(/[^0-9.-]/g, "")) || 0;
+          if (it.kind === "income") income += val;
+          else expense += val;
+        });
+        const balance = income - expense;
+        summaryEl.innerHTML = `
+          <div class="grid grid-cols-3 gap-2 bg-[#181b22] border border-white/10 rounded-2xl p-3 text-center">
+            <div>
+              <div class="text-[11px] text-zinc-400">Доходи</div>
+              <div class="text-sm font-bold text-emerald-400">+${income}</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-zinc-400">Витрати</div>
+              <div class="text-sm font-bold text-rose-400">-${expense}</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-zinc-400">Баланс</div>
+              <div class="text-sm font-bold text-white">${balance}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (!currentItems.length) {
+        listEl.innerHTML = `
+          <li class="bg-[#181b22]/60 border border-dashed border-white/10 rounded-2xl p-5 text-center text-xs text-zinc-400">
+            Тут поки порожньо. Додай перший запис вище — він одразу збережеться в Supabase.
+          </li>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = "";
+      currentItems.forEach((item) => {
+        const li = document.createElement("li");
+        li.className = "bg-[#181b22] border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3";
+
+        const checkable = ["shopping", "travel", "wishlist", "habits"].includes(currentTab);
+        const done = Boolean(item.done);
+
+        let badge = "";
+        if (currentTab === "budget") {
+          const isInc = item.kind === "income";
+          badge = `<span class="text-xs font-semibold ${isInc ? "text-emerald-400" : "text-rose-400"}">${
+            isInc ? "+" : "-"
+          }${item.meta || 0}</span>`;
+        } else if (item.meta) {
+          badge = `<span class="text-xs text-zinc-400 bg-white/5 px-2 py-0.5 rounded-lg">${item.meta}</span>`;
+        }
+
+        li.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            ${
+              checkable
+                ? `<button type="button" data-toggle="${item.id}" class="w-5 h-5 rounded-full border flex items-center justify-center text-xs shrink-0 ${
+                    done ? "bg-emerald-500 border-emerald-500 text-black font-bold" : "border-zinc-500 text-transparent"
+                  }">✓</button>`
+                : ""
+            }
+            <div class="min-w-0">
+              <div class="text-sm font-medium truncate ${done ? "line-through text-zinc-500" : "text-white"}">${
+          item.title || ""
+        }</div>
+              <div class="text-[11px] text-zinc-500">Додав(ла): ${item.author || currentRole}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            ${badge}
+            <button type="button" data-del="${item.id}" class="text-xs text-zinc-500 hover:text-rose-400 px-1.5 py-1" title="Видалити">✕</button>
+          </div>
+        `;
+
+        const toggleBtn = li.querySelector("[data-toggle]");
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", async () => {
+            const { error } = await supabase
+              .from("entries")
+              .update({ done: !done })
+              .eq("id", item.id);
+            if (error) console.error("Помилка оновлення:", error);
+          });
+        }
+
+        const delBtn = li.querySelector("[data-del]");
+        delBtn.addEventListener("click", async () => {
+          const { error } = await supabase
+            .from("entries")
+            .delete()
+            .eq("id", item.id);
+          if (error) console.error("Помилка видалення:", error);
+        });
+
+        listEl.appendChild(li);
+      });
+    }
+
+    async function loadEntries() {
+      statusEl.textContent = "Синхронізація з Supabase...";
+      statusEl.className = "text-xs text-amber-300";
+
+      const ownerRole = getOwnerRoleValue();
+      const { data, error } = await supabase
+        .from("entries")
+        .select("*")
+        .eq("section", currentTab)
+        .eq("owner_role", ownerRole)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        console.error("Помилка завантаження:", error);
+        statusEl.textContent = "Помилка підключення до Supabase";
+        statusEl.className = "text-xs text-rose-400";
+        return;
+      }
+
+      currentItems = data || [];
+      statusEl.textContent = "Онлайн • Синхронізовано з Supabase";
+      statusEl.className = "text-xs text-emerald-400";
+      renderItems();
+    }
+
+    function subscribeRealtime() {
+      if (realtimeChannel) {
+        supabase.removeChannel(realtimeChannel);
+      }
+
+      realtimeChannel = supabase
+        .channel("entries-live-sync")
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "entries" },
+          () => {
+            loadEntries();
+          }
+        )
+        .subscribe();
+    }
+
+    async function refreshView() {
+      updateUIControls();
+      await loadEntries();
+    }
+
+    roleYBtn.addEventListener("click", () => {
+      currentRole = "Ю 🎀";
+      refreshView();
+    });
+
+    roleABtn.addEventListener("click", () => {
+      currentRole = "А ⌚️";
+      refreshView();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentTab = btn.dataset.tab;
+        refreshView();
+      });
+    });
+
+    formEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const title = titleInput.value.trim();
+      if (!title) return;
+
+      const payload = {
+        section: currentTab,
+        owner_role: getOwnerRoleValue(),
+        author: currentRole,
+        title,
+        meta: metaInput.value.trim(),
+        kind: SECTION_META[currentTab].showKind ? kindSelect.value : null,
+        done: false,
+      };
+
+      titleInput.value = "";
+      metaInput.value = "";
+
+      const { error } = await supabase.from("entries").insert([payload]);
+      if (error) {
+        console.error("Помилка збереження:", error);
+        statusEl.textContent = "Не вдалося зберегти запис";
+        statusEl.className = "text-xs text-rose-400";
+        return;
+      }
+
+      await loadEntries();
+    });
+
+    subscribeRealtime();
+    refreshView();
+  </script>
+</body>
+</html>
