@@ -20,7 +20,6 @@
       --accent-pink: #e26d8d;
       --accent-pink-text: #c94b6e;
       --accent-mint: #20a464;
-      --accent-mint-soft: #e6f6ee;
       --border-light: #ece7e2;
       --shadow-card: 0 4px 18px rgba(31, 35, 40, 0.04);
       --shadow-navy: 0 10px 24px rgba(23, 32, 53, 0.16);
@@ -37,7 +36,7 @@
 
     body {
       margin: 0;
-      padding: 12px 12px 92px;
+      padding: 12px 12px 96px;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-primary);
@@ -259,6 +258,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       font-size: 12px;
       color: var(--text-on-navy-muted);
       cursor: pointer;
@@ -270,6 +270,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      white-space: nowrap;
     }
 
     .mini-grid {
@@ -331,6 +332,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 12px;
     }
 
@@ -354,7 +356,7 @@
     .expense-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .expense-item {
@@ -415,6 +417,77 @@
       gap: 10px;
     }
 
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-tint);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid #ece7e2;
+    }
+
+    .seg-tabs-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-tint);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid #ece7e2;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--text-primary);
+      box-shadow: 0 2px 6px rgba(31, 35, 40, 0.06);
+    }
+
+    .budget-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .stat-tile {
+      background: #faf8f6;
+      border: 1px solid #efeae5;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .stat-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .stat-val.green {
+      color: var(--accent-mint);
+    }
+
+    .stat-val.pink {
+      color: var(--accent-pink-text);
+    }
+
     .input-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -445,6 +518,18 @@
       font-weight: 700;
       padding: 11px 14px;
       cursor: pointer;
+    }
+
+    .soft-btn {
+      border: 1px solid #e3ddd7;
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 12px;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .list-row {
@@ -505,7 +590,7 @@
       right: 0;
       background: #ffffff;
       border-top: 1px solid #ece7e2;
-      padding: 6px 10px 12px;
+      padding: 6px 6px 12px;
       z-index: 20;
     }
 
@@ -513,22 +598,22 @@
       max-width: 440px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
     }
 
     .nav-btn {
       border: none;
       background: transparent;
-      border-radius: 14px;
-      padding: 6px 4px;
+      border-radius: 11px;
+      padding: 6px 1px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       color: var(--text-secondary);
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 600;
       transition: background 0.15s ease, color 0.15s ease;
     }
@@ -540,7 +625,7 @@
     }
 
     .nav-icon {
-      font-size: 16px;
+      font-size: 14px;
       line-height: 1.1;
     }
 
@@ -622,17 +707,25 @@
         <span class="nav-icon">🏠</span>
         <span>Головна</span>
       </button>
-      <button type="button" class="nav-btn" data-nav="shopping">
-        <span class="nav-icon">🛒</span>
-        <span>Покупки</span>
+      <button type="button" class="nav-btn" data-nav="homeSpace">
+        <span class="nav-icon">🏡</span>
+        <span>Будинок</span>
       </button>
       <button type="button" class="nav-btn" data-nav="budget">
         <span class="nav-icon">💳</span>
         <span>Бюджет</span>
       </button>
-      <button type="button" class="nav-btn" data-nav="plans">
-        <span class="nav-icon">🎁</span>
-        <span>Плани</span>
+      <button type="button" class="nav-btn" data-nav="wishlist">
+        <span class="nav-icon">💝</span>
+        <span>Вішліст</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="trips">
+        <span class="nav-icon">✈️</span>
+        <span>Подорожі</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="calendar">
+        <span class="nav-icon">📅</span>
+        <span>Календар</span>
       </button>
       <button type="button" class="nav-btn" data-nav="habits">
         <span class="nav-icon">✨</span>
@@ -652,7 +745,7 @@
         <div class="input-row" id="modalBudgetRow">
           <input type="number" id="modalAmountInput" placeholder="Сума в ₴" step="any" />
           <select id="modalCategoryInput">
-            <option value="Продукти">Продукти</option>
+            <option value="Побут/продукти">Побут/продукти</option>
             <option value="Авто">Авто</option>
             <option value="Кава та дозвілля">Кава та дозвілля</option>
             <option value="Дім">Дім</option>
@@ -671,36 +764,26 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "nash_prostir_ui_v1";
+    const STORAGE_KEY = "nash_prostir_ui_v3";
 
     const defaultState = {
       role: "Ю",
       nav: "home",
-      balance: 68130,
-      savings: 103500,
-      waterMl: 1500,
+      homeTab: "shopping",
+      wishlistTab: "me",
+      balance: 0,
+      savings: 0,
+      waterMl: 0,
       waterGoalMl: 2000,
-      shopping: [
-        { id: "s1", title: "Кава в зернах та мигдальне молоко", done: false },
-        { id: "s2", title: "Свіжа зелень, авокадо та лимони", done: false },
-        { id: "s3", title: "Засоби для прибирання кухні", done: false },
-        { id: "s4", title: "Свічки та декор для затишку", done: false }
-      ],
-      habits: [
-        { id: "h1", title: "Вода 2 л", done: false },
-        { id: "h2", title: "10 000 кроків", done: true },
-        { id: "h3", title: "Йога / тренування", done: true },
-        { id: "h4", title: "Вечір без екранів", done: true }
-      ],
-      plans: [
-        { id: "p1", title: "Вихідні в Карпатах", date: "Наступний вікенд", done: false },
-        { id: "p2", title: "Спільний вечір кіно та суші", date: "П'ятниця", done: false }
-      ],
-      expenses: [
-        { id: "e1", title: "Сільпо: вечеря та фрукти", category: "Продукти", when: "Сьогодні", amount: -1480, author: "Ю" },
-        { id: "e2", title: "Заправка повний бак", category: "Авто", when: "Сьогодні", amount: -2100, author: "А" },
-        { id: "e3", title: "Ранкова кава і круасани", category: "Кава та дозвілля", when: "Вчора", amount: -640, author: "Ю" }
-      ]
+      shoppingItems: [],
+      autoItems: [],
+      homeChores: [],
+      habits: [],
+      budgetRecords: [],
+      wishlistMe: [],
+      wishlistHim: [],
+      trips: [],
+      calendarEvents: []
     };
 
     let state = loadState();
@@ -747,35 +830,39 @@
       const isY = state.role === "Ю";
       document.getElementById("roleAvatar").textContent = isY ? "🎀" : "⌚";
       document.getElementById("roleLabel").innerHTML = isY
-        ? 'Зараз у додатку: Ю 🎀'
-        : 'Зараз у додатку: А ⌚';
+        ? "Зараз у додатку: Ю 🎀"
+        : "Зараз у додатку: А ⌚";
       document.getElementById("otherRoleIcon").textContent = isY ? "⌚" : "🎀";
     }
 
     function renderHome() {
       const isY = state.role === "Ю";
       const roleEmoji = isY ? "🎀" : "⌚";
-      const remainingShop = state.shopping.filter((i) => !i.done).length;
+      const remainingShop =
+        state.shoppingItems.filter((i) => !i.done).length +
+        state.autoItems.filter((i) => !i.done).length;
       const doneHabits = state.habits.filter((h) => h.done).length;
-      const totalHabits = state.habits.length || 1;
+      const totalHabits = state.habits.length;
       const waterPercent = Math.min(100, Math.round((state.waterMl / state.waterGoalMl) * 100));
 
-      const recentHtml = state.expenses
+      const expensesOnly = state.budgetRecords.filter((r) => r.kind === "expense" || r.kind === "income");
+      const recentHtml = expensesOnly
         .slice(0, 3)
         .map((item) => {
           const icon = item.author === "Ю" ? "🎀" : "⌚";
-          const isIncome = item.amount > 0;
+          const isIncome = item.kind === "income";
+          const signedVal = isIncome ? Math.abs(item.amount) : -Math.abs(item.amount);
           return `
             <div class="expense-item">
               <div class="expense-left">
                 <div class="expense-avatar">${icon}</div>
                 <div style="min-width:0;">
                   <div class="expense-name">${escapeHtml(item.title)}</div>
-                  <div class="expense-meta">${escapeHtml(item.category)} • ${escapeHtml(item.when)}</div>
+                  <div class="expense-meta">${escapeHtml(item.category || "Бюджет")} • ${escapeHtml(item.date)}</div>
                 </div>
               </div>
               <div class="expense-sum ${isIncome ? "income" : ""}">
-                ${isIncome ? "+" : ""}${formatUah(item.amount)}
+                ${isIncome ? "+" : ""}${formatUah(signedVal)}
               </div>
             </div>
           `;
@@ -822,13 +909,13 @@
         </div>
 
         <div class="mini-grid">
-          <div class="mini-card" onclick="switchNav('shopping')">
+          <div class="mini-card" onclick="switchNav('homeSpace')">
             <div class="mini-header">
-              <span class="mini-icon">🛒</span>
-              <span class="mini-tag">СПІЛЬНЕ</span>
+              <span class="mini-icon">🏡</span>
+              <span class="mini-tag">БУДИНОК</span>
             </div>
             <div class="mini-metric">${remainingShop} поз.</div>
-            <div class="mini-sub">Залишилось купити</div>
+            <div class="mini-sub">Покупки та авто</div>
           </div>
 
           <div class="mini-card" onclick="switchNav('habits')">
@@ -847,22 +934,41 @@
             <button type="button" class="link-btn" onclick="switchNav('budget')">Усі →</button>
           </div>
           <div class="expense-list">
-            ${recentHtml || '<div class="mini-sub">Поки немає витрат</div>'}
+            ${recentHtml || '<div class="mini-sub">Операцій поки немає — додай у розділі «Бюджет» або через «+ Витрата».</div>'}
           </div>
         </div>
       `;
     }
 
-    function renderShopping() {
-      const rows = state.shopping
+    function renderHomeSpace() {
+      const tab = state.homeTab;
+      const list =
+        tab === "shopping"
+          ? state.shoppingItems
+          : tab === "auto"
+          ? state.autoItems
+          : state.homeChores;
+
+      const placeholders = {
+        shopping: "Покупка (побут/продукти, напр. Кава, Серветки)",
+        auto: "Покупка або справа для авто (напр. Омивач, Заправка)",
+        chores: "Справа вдома (напр. Змінити постіль, Протерти пил)"
+      };
+
+      const toggleFn =
+        tab === "shopping" ? "toggleShopping" : tab === "auto" ? "toggleAuto" : "toggleChore";
+      const delFn =
+        tab === "shopping" ? "deleteShopping" : tab === "auto" ? "deleteAuto" : "deleteChore";
+
+      const rows = list
         .map(
           (item) => `
           <div class="list-row">
             <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-              <button type="button" class="check-btn" onclick="toggleShopping('${item.id}')">${item.done ? "✅" : "⬜"}</button>
+              <button type="button" class="check-btn" onclick="${toggleFn}('${item.id}')">${item.done ? "✅" : "⬜"}</button>
               <span class="expense-name ${item.done ? "done-text" : ""}">${escapeHtml(item.title)}</span>
             </div>
-            <button type="button" class="del-mini" onclick="deleteShopping('${item.id}')">×</button>
+            <button type="button" class="del-mini" onclick="${delFn}('${item.id}')">×</button>
           </div>
         `
         )
@@ -870,31 +976,62 @@
 
       return `
         <div class="card sub-card">
-          <h2 class="section-title">Спільні покупки 🛒</h2>
-          <form class="sub-card" onsubmit="addShoppingItem(event)">
-            <input type="text" id="shopInput" placeholder="Що додати до списку покупок?" required />
-            <button type="submit" class="submit-btn">Додати позицію</button>
+          <h2 class="section-title">Будинок 🏡</h2>
+          <div class="seg-tabs">
+            <button type="button" class="seg-btn ${tab === "shopping" ? "active" : ""}" onclick="setHomeTab('shopping')">Покупки (побут/продукти)</button>
+            <button type="button" class="seg-btn ${tab === "auto" ? "active" : ""}" onclick="setHomeTab('auto')">Авто</button>
+            <button type="button" class="seg-btn ${tab === "chores" ? "active" : ""}" onclick="setHomeTab('chores')">Справи вдома</button>
+          </div>
+
+          <form class="sub-card" onsubmit="addHomeItem(event)">
+            <input type="text" id="homeItemInput" placeholder="${placeholders[tab]}" required />
+            <button type="submit" class="submit-btn">Додати запис</button>
           </form>
-          <div class="expense-list" style="margin-top:6px;">
-            ${rows || '<div class="mini-sub">Список покупок порожній</div>'}
+
+          <div class="expense-list" style="margin-top:4px;">
+            ${rows || '<div class="mini-sub">Тут поки порожньо. Додай перший запис вище.</div>'}
           </div>
         </div>
       `;
     }
 
     function renderBudget() {
-      const rows = state.expenses
+      const incomeSum = state.budgetRecords
+        .filter((r) => r.kind === "income")
+        .reduce((acc, r) => acc + Number(r.amount || 0), 0);
+      const expenseSum = state.budgetRecords
+        .filter((r) => r.kind === "expense")
+        .reduce((acc, r) => acc + Number(r.amount || 0), 0);
+      const plannedSum = state.budgetRecords
+        .filter((r) => r.kind === "planned")
+        .reduce((acc, r) => acc + Number(r.amount || 0), 0);
+
+      const rows = state.budgetRecords
         .map((item) => {
-          const isIncome = item.amount > 0;
+          const kindLabels = {
+            income: "Надходження (+)",
+            expense: "Витрата (-)",
+            planned: "Запланована витрата"
+          };
+          const isIncome = item.kind === "income";
           return `
             <div class="list-row">
-              <div style="min-width:0;">
-                <div class="expense-name">${escapeHtml(item.title)}</div>
-                <div class="expense-meta">${escapeHtml(item.category)} • ${escapeHtml(item.when)} • ${escapeHtml(item.author)}</div>
+              <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                ${
+                  item.kind === "planned"
+                    ? `<button type="button" class="check-btn" onclick="toggleBudgetRecord('${item.id}')">${item.done ? "✅" : "⬜"}</button>`
+                    : ""
+                }
+                <div style="min-width:0;">
+                  <div class="expense-name ${item.done ? "done-text" : ""}">${escapeHtml(item.title)}</div>
+                  <div class="expense-meta">${kindLabels[item.kind]} • ${escapeHtml(item.date)} • ${escapeHtml(item.author)}</div>
+                </div>
               </div>
               <div style="display:flex;align-items:center;gap:8px;">
-                <span class="expense-sum ${isIncome ? "income" : ""}">${isIncome ? "+" : ""}${formatUah(item.amount)}</span>
-                <button type="button" class="del-mini" onclick="deleteExpense('${item.id}')">×</button>
+                <span class="expense-sum ${isIncome ? "income" : ""}">
+                  ${isIncome ? "+" : item.kind === "expense" ? "-" : ""}${formatUah(Math.abs(item.amount))}
+                </span>
+                <button type="button" class="del-mini" onclick="deleteBudgetRecord('${item.id}')">×</button>
               </div>
             </div>
           `;
@@ -915,15 +1052,54 @@
           </div>
         </div>
 
+        <div class="card">
+          <div class="budget-stats-grid">
+            <div class="stat-tile">
+              <div class="stat-label">Надходження</div>
+              <div class="stat-val green">+${formatUah(incomeSum)}</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Витрати</div>
+              <div class="stat-val">-${formatUah(expenseSum)}</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Заплановані витрати</div>
+              <div class="stat-val pink">${formatUah(plannedSum)}</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Заощадження</div>
+              <div class="stat-val green">${formatUah(state.savings)}</div>
+            </div>
+          </div>
+        </div>
+
         <div class="card sub-card">
-          <h2 class="section-title">Новий запис у бюджет 💳</h2>
-          <form class="sub-card" onsubmit="addBudgetEntry(event)">
-            <input type="text" id="budgetTitleInput" placeholder="Назва (наприклад: Продукти або Зарплата)" required />
+          <h2 class="section-title">Редагувати баланс та заощадження 🏦</h2>
+          <form class="sub-card" onsubmit="saveManualTotals(event)">
+            <div class="input-row">
+              <div>
+                <div class="expense-meta" style="margin-bottom:4px;">Спільний баланс (₴)</div>
+                <input type="number" id="manualBalanceInput" value="${state.balance}" step="any" required />
+              </div>
+              <div>
+                <div class="expense-meta" style="margin-bottom:4px;">Заощадження (₴)</div>
+                <input type="number" id="manualSavingsInput" value="${state.savings}" step="any" required />
+              </div>
+            </div>
+            <button type="submit" class="soft-btn">Оновити суми</button>
+          </form>
+        </div>
+
+        <div class="card sub-card">
+          <h2 class="section-title">Додати запис у бюджет 💳</h2>
+          <form class="sub-card" onsubmit="addBudgetRecord(event)">
+            <input type="text" id="budgetTitleInput" placeholder="Назва (напр. Зарплата, Оренда, Страховка)" required />
             <div class="input-row">
               <input type="number" id="budgetAmountInput" placeholder="Сума в ₴" step="any" required />
-              <select id="budgetTypeSelect">
-                <option value="expense">Витрата (-)</option>
-                <option value="income">Дохід (+)</option>
+              <select id="budgetKindSelect">
+                <option value="income">Надходження</option>
+                <option value="expense">Витрата</option>
+                <option value="planned">Запланована витрата</option>
               </select>
             </div>
             <button type="submit" class="submit-btn">Зберегти запис</button>
@@ -931,25 +1107,31 @@
         </div>
 
         <div class="card sub-card">
-          <h2 class="section-title">Історія операцій</h2>
-          <div class="expense-list">${rows}</div>
+          <h2 class="section-title">Записи бюджету</h2>
+          <div class="expense-list">
+            ${rows || '<div class="mini-sub">Записів поки немає.</div>'}
+          </div>
         </div>
       `;
     }
 
-    function renderPlans() {
-      const rows = state.plans
+    function renderWishlist() {
+      const isMe = state.wishlistTab === "me";
+      const list = isMe ? state.wishlistMe : state.wishlistHim;
+      const headingText = isMe ? "Я 🎀" : "Він ⌚";
+
+      const rows = list
         .map(
-          (p) => `
+          (w) => `
           <div class="list-row">
             <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-              <button type="button" class="check-btn" onclick="togglePlan('${p.id}')">${p.done ? "✅" : "⬜"}</button>
+              <button type="button" class="check-btn" onclick="toggleWishlist('${w.id}')">${w.done ? "✅" : "⬜"}</button>
               <div style="min-width:0;">
-                <div class="expense-name ${p.done ? "done-text" : ""}">${escapeHtml(p.title)}</div>
-                <div class="expense-meta">${escapeHtml(p.date)}</div>
+                <div class="expense-name ${w.done ? "done-text" : ""}">${escapeHtml(w.title)}</div>
+                ${w.price ? `<div class="expense-meta">${formatUah(w.price)}</div>` : ""}
               </div>
             </div>
-            <button type="button" class="del-mini" onclick="deletePlan('${p.id}')">×</button>
+            <button type="button" class="del-mini" onclick="deleteWishlist('${w.id}')">×</button>
           </div>
         `
         )
@@ -957,14 +1139,92 @@
 
       return `
         <div class="card sub-card">
-          <h2 class="section-title">Спільні плани та дати 🎁</h2>
-          <form class="sub-card" onsubmit="addPlan(event)">
-            <input type="text" id="planTitleInput" placeholder="Ідея поїздки, зустрічі або подарунка" required />
-            <input type="text" id="planDateInput" placeholder="Коли (наприклад: Вихідні, 14 лютого)" />
-            <button type="submit" class="submit-btn">Додати план</button>
+          <h2 class="section-title">Вішліст подарунків 💝</h2>
+          <div class="seg-tabs-2">
+            <button type="button" class="seg-btn ${isMe ? "active" : ""}" onclick="setWishlistTab('me')">Я 🎀</button>
+            <button type="button" class="seg-btn ${!isMe ? "active" : ""}" onclick="setWishlistTab('him')">Він ⌚</button>
+          </div>
+
+          <form class="sub-card" onsubmit="addWishlistItem(event)">
+            <input type="text" id="wishTitleInput" placeholder="Бажаний подарунок (${headingText})" required />
+            <input type="number" id="wishPriceInput" placeholder="Орієнтовна ціна в ₴ (необов'язково)" step="any" />
+            <button type="submit" class="submit-btn">Додати у вішліст (${headingText})</button>
           </form>
-          <div class="expense-list" style="margin-top:6px;">
-            ${rows || '<div class="mini-sub">Поки немає запланованих подій</div>'}
+
+          <div class="expense-list" style="margin-top:4px;">
+            ${rows || `<div class="mini-sub">У списку «${headingText}» поки немає подарунків.</div>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTrips() {
+      const rows = state.trips
+        .map(
+          (t) => `
+          <div class="list-row">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+              <button type="button" class="check-btn" onclick="toggleTrip('${t.id}')">${t.done ? "✅" : "⬜"}</button>
+              <div style="min-width:0;">
+                <div class="expense-name ${t.done ? "done-text" : ""}">${escapeHtml(t.title)}</div>
+                <div class="expense-meta">${escapeHtml(t.dates)}${t.note ? " • " + escapeHtml(t.note) : ""}</div>
+              </div>
+            </div>
+            <button type="button" class="del-mini" onclick="deleteTrip('${t.id}')">×</button>
+          </div>
+        `
+        )
+        .join("");
+
+      return `
+        <div class="card sub-card">
+          <h2 class="section-title">Подорожі ✈️</h2>
+          <form class="sub-card" onsubmit="addTrip(event)">
+            <input type="text" id="tripTitleInput" placeholder="Місто або країна (напр. Львів, Карпати, Рим)" required />
+            <div class="input-row">
+              <input type="text" id="tripDatesInput" placeholder="Дати або період" />
+              <input type="text" id="tripNoteInput" placeholder="Нотатка (готель, квитки)" />
+            </div>
+            <button type="submit" class="submit-btn">Додати подорож</button>
+          </form>
+          <div class="expense-list" style="margin-top:4px;">
+            ${rows || '<div class="mini-sub">Подорожей поки немає. Додай першу ідею вище.</div>'}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCalendar() {
+      const rows = state.calendarEvents
+        .map(
+          (ev) => `
+          <div class="list-row">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+              <button type="button" class="check-btn" onclick="toggleEvent('${ev.id}')">${ev.done ? "✅" : "⬜"}</button>
+              <div style="min-width:0;">
+                <div class="expense-name ${ev.done ? "done-text" : ""}">${escapeHtml(ev.title)}</div>
+                <div class="expense-meta">${escapeHtml(ev.dateStr)}${ev.timeStr ? " • " + escapeHtml(ev.timeStr) : ""}</div>
+              </div>
+            </div>
+            <button type="button" class="del-mini" onclick="deleteEvent('${ev.id}')">×</button>
+          </div>
+        `
+        )
+        .join("");
+
+      return `
+        <div class="card sub-card">
+          <h2 class="section-title">Календар подій 📅</h2>
+          <form class="sub-card" onsubmit="addEvent(event)">
+            <input type="text" id="eventTitleInput" placeholder="Подія, зустріч або важлива дата" required />
+            <div class="input-row">
+              <input type="text" id="eventDateInput" placeholder="Дата (напр. 14 лютого, П'ятниця)" required />
+              <input type="text" id="eventTimeInput" placeholder="Час (напр. 19:00)" />
+            </div>
+            <button type="submit" class="submit-btn">Додати в календар</button>
+          </form>
+          <div class="expense-list" style="margin-top:4px;">
+            ${rows || '<div class="mini-sub">Подій у календарі поки немає.</div>'}
           </div>
         </div>
       `;
@@ -976,10 +1236,11 @@
         .map(
           (h) => `
           <div class="list-row">
-            <div style="display:flex;align-items:center;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
               <button type="button" class="check-btn" onclick="toggleHabit('${h.id}')">${h.done ? "✅" : "⬜"}</button>
               <span class="expense-name ${h.done ? "done-text" : ""}">${escapeHtml(h.title)}</span>
             </div>
+            <button type="button" class="del-mini" onclick="deleteHabit('${h.id}')">×</button>
           </div>
         `
         )
@@ -1002,7 +1263,13 @@
 
         <div class="card sub-card">
           <h2 class="section-title">Щоденні звички ✨</h2>
-          <div class="expense-list">${habitRows}</div>
+          <form class="sub-card" onsubmit="addHabit(event)">
+            <input type="text" id="habitInput" placeholder="Нова звичка (напр. 10 000 кроків, Йога)" required />
+            <button type="submit" class="submit-btn">Додати звичку</button>
+          </form>
+          <div class="expense-list" style="margin-top:4px;">
+            ${habitRows || '<div class="mini-sub">Звичок поки немає. Додай першу звичку вище.</div>'}
+          </div>
         </div>
       `;
     }
@@ -1016,9 +1283,11 @@
 
       const root = document.getElementById("viewRoot");
       if (state.nav === "home") root.innerHTML = renderHome();
-      else if (state.nav === "shopping") root.innerHTML = renderShopping();
+      else if (state.nav === "homeSpace") root.innerHTML = renderHomeSpace();
       else if (state.nav === "budget") root.innerHTML = renderBudget();
-      else if (state.nav === "plans") root.innerHTML = renderPlans();
+      else if (state.nav === "wishlist") root.innerHTML = renderWishlist();
+      else if (state.nav === "trips") root.innerHTML = renderTrips();
+      else if (state.nav === "calendar") root.innerHTML = renderCalendar();
       else if (state.nav === "habits") root.innerHTML = renderHabits();
 
       saveState();
@@ -1030,92 +1299,208 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function setHomeTab(tab) {
+      state.homeTab = tab;
+      render();
+    }
+
+    function setWishlistTab(tab) {
+      state.wishlistTab = tab;
+      render();
+    }
+
     function addWater(ml) {
       state.waterMl += ml;
-      const waterHabit = state.habits.find((h) => h.id === "h1");
-      if (waterHabit && state.waterMl >= state.waterGoalMl) {
-        waterHabit.done = true;
-      }
       render();
     }
 
     function resetWater() {
       state.waterMl = 0;
-      const waterHabit = state.habits.find((h) => h.id === "h1");
-      if (waterHabit) waterHabit.done = false;
+      render();
+    }
+
+    function addHomeItem(e) {
+      e.preventDefault();
+      const input = document.getElementById("homeItemInput");
+      const title = input.value.trim();
+      if (!title) return;
+      const item = { id: String(Date.now()), title, done: false };
+      if (state.homeTab === "shopping") state.shoppingItems.unshift(item);
+      else if (state.homeTab === "auto") state.autoItems.unshift(item);
+      else state.homeChores.unshift(item);
       render();
     }
 
     function toggleShopping(id) {
-      const item = state.shopping.find((s) => s.id === id);
-      if (item) item.done = !item.done;
+      const it = state.shoppingItems.find((x) => x.id === id);
+      if (it) it.done = !it.done;
       render();
     }
 
     function deleteShopping(id) {
-      state.shopping = state.shopping.filter((s) => s.id !== id);
+      state.shoppingItems = state.shoppingItems.filter((x) => x.id !== id);
       render();
     }
 
-    function addShoppingItem(e) {
+    function toggleAuto(id) {
+      const it = state.autoItems.find((x) => x.id === id);
+      if (it) it.done = !it.done;
+      render();
+    }
+
+    function deleteAuto(id) {
+      state.autoItems = state.autoItems.filter((x) => x.id !== id);
+      render();
+    }
+
+    function toggleChore(id) {
+      const it = state.homeChores.find((x) => x.id === id);
+      if (it) it.done = !it.done;
+      render();
+    }
+
+    function deleteChore(id) {
+      state.homeChores = state.homeChores.filter((x) => x.id !== id);
+      render();
+    }
+
+    function saveManualTotals(e) {
       e.preventDefault();
-      const input = document.getElementById("shopInput");
-      const title = input.value.trim();
-      if (!title) return;
-      state.shopping.unshift({ id: String(Date.now()), title, done: false });
+      const b = parseFloat(document.getElementById("manualBalanceInput").value || "0");
+      const s = parseFloat(document.getElementById("manualSavingsInput").value || "0");
+      state.balance = Number.isNaN(b) ? 0 : b;
+      state.savings = Number.isNaN(s) ? 0 : s;
       render();
     }
 
-    function addBudgetEntry(e) {
+    function addBudgetRecord(e) {
       e.preventDefault();
       const title = document.getElementById("budgetTitleInput").value.trim();
-      const rawAmount = Math.abs(parseFloat(document.getElementById("budgetAmountInput").value || "0"));
-      const type = document.getElementById("budgetTypeSelect").value;
-      if (!title || !rawAmount) return;
+      const amt = Math.abs(parseFloat(document.getElementById("budgetAmountInput").value || "0"));
+      const kind = document.getElementById("budgetKindSelect").value;
+      if (!title || !amt) return;
 
-      const signed = type === "income" ? rawAmount : -rawAmount;
-      state.balance += signed;
-      state.expenses.unshift({
+      if (kind === "income") state.balance += amt;
+      else if (kind === "expense") state.balance -= amt;
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("uk-UA", { day: "2-digit", month: "2-digit" });
+
+      state.budgetRecords.unshift({
         id: String(Date.now()),
+        kind,
         title,
-        category: type === "income" ? "Дохід" : "Спільне",
-        when: "Сьогодні",
-        amount: signed,
-        author: state.role
+        category: kind === "income" ? "Надходження" : kind === "planned" ? "Заплановане" : "Витрата",
+        amount: amt,
+        date: dateStr,
+        author: state.role,
+        done: false
       });
       render();
     }
 
-    function deleteExpense(id) {
-      const target = state.expenses.find((x) => x.id === id);
-      if (target) state.balance -= Number(target.amount || 0);
-      state.expenses = state.expenses.filter((x) => x.id !== id);
+    function toggleBudgetRecord(id) {
+      const rec = state.budgetRecords.find((r) => r.id === id);
+      if (rec) rec.done = !rec.done;
       render();
     }
 
-    function togglePlan(id) {
-      const p = state.plans.find((x) => x.id === id);
-      if (p) p.done = !p.done;
+    function deleteBudgetRecord(id) {
+      const rec = state.budgetRecords.find((r) => r.id === id);
+      if (rec) {
+        if (rec.kind === "income") state.balance -= Number(rec.amount || 0);
+        else if (rec.kind === "expense") state.balance += Number(rec.amount || 0);
+      }
+      state.budgetRecords = state.budgetRecords.filter((r) => r.id !== id);
       render();
     }
 
-    function deletePlan(id) {
-      state.plans = state.plans.filter((x) => x.id !== id);
-      render();
-    }
-
-    function addPlan(e) {
+    function addWishlistItem(e) {
       e.preventDefault();
-      const title = document.getElementById("planTitleInput").value.trim();
-      const date = document.getElementById("planDateInput").value.trim() || "Незабаром";
+      const title = document.getElementById("wishTitleInput").value.trim();
+      const price = Math.abs(parseFloat(document.getElementById("wishPriceInput").value || "0"));
       if (!title) return;
-      state.plans.unshift({ id: String(Date.now()), title, date, done: false });
+      const item = { id: String(Date.now()), title, price, done: false };
+      if (state.wishlistTab === "me") state.wishlistMe.unshift(item);
+      else state.wishlistHim.unshift(item);
+      render();
+    }
+
+    function toggleWishlist(id) {
+      const list = state.wishlistTab === "me" ? state.wishlistMe : state.wishlistHim;
+      const item = list.find((w) => w.id === id);
+      if (item) item.done = !item.done;
+      render();
+    }
+
+    function deleteWishlist(id) {
+      if (state.wishlistTab === "me") {
+        state.wishlistMe = state.wishlistMe.filter((w) => w.id !== id);
+      } else {
+        state.wishlistHim = state.wishlistHim.filter((w) => w.id !== id);
+      }
+      render();
+    }
+
+    function addTrip(e) {
+      e.preventDefault();
+      const title = document.getElementById("tripTitleInput").value.trim();
+      const dates = document.getElementById("tripDatesInput").value.trim() || "Дати уточнюються";
+      const note = document.getElementById("tripNoteInput").value.trim();
+      if (!title) return;
+      state.trips.unshift({ id: String(Date.now()), title, dates, note, done: false });
+      render();
+    }
+
+    function toggleTrip(id) {
+      const t = state.trips.find((x) => x.id === id);
+      if (t) t.done = !t.done;
+      render();
+    }
+
+    function deleteTrip(id) {
+      state.trips = state.trips.filter((x) => x.id !== id);
+      render();
+    }
+
+    function addEvent(e) {
+      e.preventDefault();
+      const title = document.getElementById("eventTitleInput").value.trim();
+      const dateStr = document.getElementById("eventDateInput").value.trim();
+      const timeStr = document.getElementById("eventTimeInput").value.trim();
+      if (!title || !dateStr) return;
+      state.calendarEvents.unshift({ id: String(Date.now()), title, dateStr, timeStr, done: false });
+      render();
+    }
+
+    function toggleEvent(id) {
+      const ev = state.calendarEvents.find((x) => x.id === id);
+      if (ev) ev.done = !ev.done;
+      render();
+    }
+
+    function deleteEvent(id) {
+      state.calendarEvents = state.calendarEvents.filter((x) => x.id !== id);
+      render();
+    }
+
+    function addHabit(e) {
+      e.preventDefault();
+      const input = document.getElementById("habitInput");
+      const title = input.value.trim();
+      if (!title) return;
+      state.habits.unshift({ id: String(Date.now()), title, done: false });
       render();
     }
 
     function toggleHabit(id) {
       const h = state.habits.find((x) => x.id === id);
       if (h) h.done = !h.done;
+      render();
+    }
+
+    function deleteHabit(id) {
+      state.habits = state.habits.filter((x) => x.id !== id);
       render();
     }
 
@@ -1162,17 +1547,21 @@
         const cat = document.getElementById("modalCategoryInput").value;
         if (amt > 0) {
           state.balance -= amt;
-          state.expenses.unshift({
+          const now = new Date();
+          const dateStr = now.toLocaleDateString("uk-UA", { day: "2-digit", month: "2-digit" });
+          state.budgetRecords.unshift({
             id: String(Date.now()),
+            kind: "expense",
             title,
             category: cat,
-            when: "Сьогодні",
-            amount: -amt,
-            author: state.role
+            amount: amt,
+            date: dateStr,
+            author: state.role,
+            done: false
           });
         }
       } else {
-        state.shopping.unshift({
+        state.shoppingItems.unshift({
           id: String(Date.now()),
           title,
           done: false
