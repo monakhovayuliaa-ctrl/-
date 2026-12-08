@@ -3,355 +3,1196 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Ю 🎀 & А ⌚️ — Наш простір</title>
+  <title>Наш простір — Telegram Mini App</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
   <style>
+    :root {
+      --bg-page: #f4f1ee;
+      --bg-card: #ffffff;
+      --bg-tint: #f8f5f2;
+      --bg-pink-soft: #fdebf0;
+      --bg-navy: #1f2942;
+      --bg-navy-deep: #172035;
+      --text-primary: #1f2328;
+      --text-secondary: #6e737b;
+      --text-on-navy: #ffffff;
+      --text-on-navy-muted: #b8c2d9;
+      --accent-pink: #e26d8d;
+      --accent-pink-text: #c94b6e;
+      --accent-mint: #20a464;
+      --accent-mint-soft: #e6f6ee;
+      --border-light: #ece7e2;
+      --shadow-card: 0 4px 18px rgba(31, 35, 40, 0.04);
+      --shadow-navy: 0 10px 24px rgba(23, 32, 53, 0.16);
+      --radius-xl: 22px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #0f1115;
-      color: #f4f5f7;
+      margin: 0;
+      padding: 12px 12px 92px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(236, 231, 226, 0.7);
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-lg);
+    }
+
+    .role-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-pink-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .space-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      line-height: 1.25;
+    }
+
+    .online-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-mint);
+      display: inline-block;
+    }
+
+    .active-role-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    .switch-role-btn {
+      border: 1px solid #e3ddd7;
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .switch-role-btn:active {
+      transform: scale(0.97);
+      background: var(--bg-tint);
+    }
+
+    .greeting-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .date-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+
+    .greeting-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .sync-badge {
+      background: var(--bg-pink-soft);
+      color: var(--accent-pink-text);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .quick-btn {
+      border: 1px solid #eee9e4;
+      background: #fcfbfa;
+      border-radius: var(--radius-md);
+      padding: 12px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .quick-btn:active {
+      transform: scale(0.97);
+    }
+
+    .quick-btn.water-btn {
+      background: #fff3f6;
+      border-color: #f9d6df;
+    }
+
+    .quick-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .quick-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .quick-btn.water-btn .quick-label {
+      color: var(--accent-pink-text);
+    }
+
+    .balance-card {
+      background: linear-gradient(145deg, var(--bg-navy) 0%, var(--bg-navy-deep) 100%);
+      color: var(--text-on-navy);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: var(--shadow-navy);
+      border: none;
+    }
+
+    .balance-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .balance-caption {
+      font-size: 12px;
+      color: var(--text-on-navy-muted);
+      font-weight: 500;
+    }
+
+    .together-pill {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .balance-amount {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .balance-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.1);
+      margin-bottom: 12px;
+    }
+
+    .jars-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-on-navy-muted);
+      cursor: pointer;
+    }
+
+    .jars-value {
+      color: #4ade80;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mini-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(236, 231, 226, 0.7);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .mini-card:active {
+      transform: scale(0.98);
+    }
+
+    .mini-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .mini-icon {
+      font-size: 16px;
+    }
+
+    .mini-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .mini-tag.pink {
+      color: var(--accent-pink-text);
+    }
+
+    .mini-metric {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .mini-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .link-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .expense-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .expense-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .expense-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .expense-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-tint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .expense-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .expense-meta {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .expense-sum {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .expense-sum.income {
+      color: var(--accent-mint);
+    }
+
+    .sub-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #e4ded8;
+      background: #faf8f6;
+      font-size: 13px;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent-pink);
+    }
+
+    .submit-btn {
+      border: none;
+      border-radius: 12px;
+      background: var(--bg-navy);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 14px;
+      cursor: pointer;
+    }
+
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #faf8f6;
+      border: 1px solid #efeae5;
+    }
+
+    .check-btn {
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 0 4px 0 0;
+    }
+
+    .done-text {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+    }
+
+    .del-mini {
+      border: none;
+      background: var(--bg-pink-soft);
+      color: var(--accent-pink-text);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .habit-bar-wrap {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #efe9e4;
+      overflow: hidden;
+      margin: 8px 0 12px;
+    }
+
+    .habit-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-pink), #f29cb3);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid #ece7e2;
+      padding: 6px 10px 12px;
+      z-index: 20;
+    }
+
+    .bottom-nav-inner {
+      max-width: 440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      border-radius: 14px;
+      padding: 6px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--text-secondary);
+      font-size: 10px;
+      font-weight: 600;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-btn.active {
+      background: var(--bg-pink-soft);
+      color: var(--accent-pink-text);
+      font-weight: 700;
+    }
+
+    .nav-icon {
+      font-size: 16px;
+      line-height: 1.1;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 24, 34, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .close-modal {
+      border: none;
+      background: var(--bg-tint);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
     }
   </style>
 </head>
-<body class="min-h-screen pb-24">
-  <div id="app" class="max-w-md mx-auto px-4 pt-5">
-    <!-- Шапка профілю пари -->
-    <header class="bg-[#181b22] border border-white/10 rounded-3xl p-4 mb-4 shadow-lg">
-      <div class="flex items-center justify-between gap-2 mb-3">
+<body>
+  <div class="container">
+    <div class="card top-bar">
+      <div class="role-left">
+        <div class="avatar-badge" id="roleAvatar">🎀</div>
         <div>
-          <h1 class="text-lg font-bold tracking-tight">Ю 🎀 & А ⌚️</h1>
-          <p id="sync-status" class="text-xs text-amber-300">Підключення до Supabase...</p>
-        </div>
-        <div class="flex bg-[#0f1115] p-1 rounded-2xl border border-white/10">
-          <button id="role-y" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-pink-500 text-white">
-            Ю 🎀
-          </button>
-          <button id="role-a" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition text-zinc-400 hover:text-white">
-            А ⌚️
-          </button>
+          <div class="space-sub">
+            <span>Наш простір</span>
+            <span class="online-dot"></span>
+          </div>
+          <div class="active-role-title" id="roleLabel">Зараз у додатку: Ю 🎀</div>
         </div>
       </div>
+      <button type="button" class="switch-role-btn" id="switchRoleBtn">
+        <span>Змінити роль</span>
+        <span id="otherRoleIcon">⌚</span>
+      </button>
+    </div>
 
-      <!-- Вкладки розділів -->
-      <div id="tabs" class="flex gap-1.5 overflow-x-auto pb-1 text-xs font-medium">
-        <button type="button" data-tab="budget" class="tab-btn px-3 py-2 rounded-xl whitespace-nowrap bg-white text-black">Бюджет</button>
-        <button type="button" data-tab="shopping" class="tab-btn px-3 py-2 rounded-xl whitespace-nowrap bg-white/5 text-zinc-300">Покупки</button>
-        <button type="button" data-tab="menu" class="tab-btn px-3 py-2 rounded-xl whitespace-nowrap bg-white/5 text-zinc-300">Меню</button>
-        <button type="button" data-tab="travel" class="tab-btn px-3 py-2 rounded-xl whitespace-nowrap bg-white/5 text-zinc-300">Подорожі</button>
-        <button type="button" data-tab="wishlist" class="tab-btn px-3 py-2 rounded-xl whitespace-nowrap bg-white/5 text-zinc-300">Вішліст</button>
-        <button type="button" data-tab="habits" class="tab-btn px-3 py-2 rounded-xl whitespace-nowrap bg-white/5 text-zinc-300">Звички</button>
-      </div>
-    </header>
-
-    <!-- Блок додавання запису -->
-    <section class="bg-[#181b22] border border-white/10 rounded-3xl p-4 mb-4">
-      <div id="section-hint" class="text-xs text-zinc-400 mb-2.5">
-        Спільний розділ • Синхронізується між Ю 🎀 та А ⌚️
-      </div>
-      <form id="add-form" class="space-y-2.5">
-        <input
-          id="item-title"
-          type="text"
-          required
-          placeholder="Назва запису (наприклад: Продукти, Кава, Квитки...)"
-          class="w-full bg-[#0f1115] border border-white/10 rounded-2xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-pink-400"
-        />
-        <div id="extra-fields" class="grid grid-cols-2 gap-2">
-          <input
-            id="item-meta"
-            type="text"
-            placeholder="Сума (напр. 1200)"
-            class="bg-[#0f1115] border border-white/10 rounded-2xl px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-pink-400"
-          />
-          <select
-            id="item-kind"
-            class="bg-[#0f1115] border border-white/10 rounded-2xl px-3 py-2 text-sm text-white focus:outline-none focus:border-pink-400"
-          >
-            <option value="expense">Витрата (-)</option>
-            <option value="income">Надходження (+)</option>
-          </select>
-        </div>
-        <button
-          type="submit"
-          class="w-full bg-pink-500 hover:bg-pink-400 active:scale-[0.99] transition text-white font-semibold text-sm py-2.5 rounded-2xl"
-        >
-          Додати та синхронізувати
-        </button>
-      </form>
-    </section>
-
-    <!-- Підсумок / список -->
-    <section id="summary-box" class="mb-3"></section>
-    <ul id="items-list" class="space-y-2.5"></ul>
+    <div id="viewRoot"></div>
   </div>
 
-  <script type="module">
-    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+  <nav class="bottom-nav" aria-label="Навігація">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-btn active" data-nav="home">
+        <span class="nav-icon">🏠</span>
+        <span>Головна</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="shopping">
+        <span class="nav-icon">🛒</span>
+        <span>Покупки</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="budget">
+        <span class="nav-icon">💳</span>
+        <span>Бюджет</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="plans">
+        <span class="nav-icon">🎁</span>
+        <span>Плани</span>
+      </button>
+      <button type="button" class="nav-btn" data-nav="habits">
+        <span class="nav-icon">✨</span>
+        <span>Звички</span>
+      </button>
+    </div>
+  </nav>
 
-    const tg = window.Telegram?.WebApp;
+  <div class="modal-backdrop" id="quickModal">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h3 class="modal-title" id="modalTitle">Нова витрата</h3>
+        <button type="button" class="close-modal" id="closeModalBtn">×</button>
+      </div>
+      <form id="modalForm" class="sub-card">
+        <input type="text" id="modalTitleInput" placeholder="Назва (наприклад: Сільпо, Кава)" required />
+        <div class="input-row" id="modalBudgetRow">
+          <input type="number" id="modalAmountInput" placeholder="Сума в ₴" step="any" />
+          <select id="modalCategoryInput">
+            <option value="Продукти">Продукти</option>
+            <option value="Авто">Авто</option>
+            <option value="Кава та дозвілля">Кава та дозвілля</option>
+            <option value="Дім">Дім</option>
+            <option value="Інше">Інше</option>
+          </select>
+        </div>
+        <button type="submit" class="submit-btn" id="modalSubmitBtn">Зберегти</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) {
       tg.ready();
       tg.expand();
     }
 
-    const SUPABASE_URL = "https://zanvvamsfpcalffexsba.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_2bJ1Guu1tmSaa5mlJCusCg_sseBuvMv";
+    const STORAGE_KEY = "nash_prostir_ui_v1";
 
-    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-
-    const ROLE_SECTIONS = ["wishlist", "habits"];
-    const SECTION_META = {
-      budget: { label: "Бюджет", shared: true, metaPlaceholder: "Сума (напр. 1200)", showKind: true },
-      shopping: { label: "Покупки", shared: true, metaPlaceholder: "Кількість / магазин", showKind: false },
-      menu: { label: "Меню", shared: true, metaPlaceholder: "День або прийом їжі", showKind: false },
-      travel: { label: "Подорожі", shared: true, metaPlaceholder: "Дата / місто / деталь", showKind: false },
-      wishlist: { label: "Вішліст", shared: false, metaPlaceholder: "Посилання або ціна", showKind: false },
-      habits: { label: "Звички", shared: false, metaPlaceholder: "Частота або ціль", showKind: false },
+    const defaultState = {
+      role: "Ю",
+      nav: "home",
+      balance: 68130,
+      savings: 103500,
+      waterMl: 1500,
+      waterGoalMl: 2000,
+      shopping: [
+        { id: "s1", title: "Кава в зернах та мигдальне молоко", done: false },
+        { id: "s2", title: "Свіжа зелень, авокадо та лимони", done: false },
+        { id: "s3", title: "Засоби для прибирання кухні", done: false },
+        { id: "s4", title: "Свічки та декор для затишку", done: false }
+      ],
+      habits: [
+        { id: "h1", title: "Вода 2 л", done: false },
+        { id: "h2", title: "10 000 кроків", done: true },
+        { id: "h3", title: "Йога / тренування", done: true },
+        { id: "h4", title: "Вечір без екранів", done: true }
+      ],
+      plans: [
+        { id: "p1", title: "Вихідні в Карпатах", date: "Наступний вікенд", done: false },
+        { id: "p2", title: "Спільний вечір кіно та суші", date: "П'ятниця", done: false }
+      ],
+      expenses: [
+        { id: "e1", title: "Сільпо: вечеря та фрукти", category: "Продукти", when: "Сьогодні", amount: -1480, author: "Ю" },
+        { id: "e2", title: "Заправка повний бак", category: "Авто", when: "Сьогодні", amount: -2100, author: "А" },
+        { id: "e3", title: "Ранкова кава і круасани", category: "Кава та дозвілля", when: "Вчора", amount: -640, author: "Ю" }
+      ]
     };
 
-    let currentRole = "Ю 🎀";
-    let currentTab = "budget";
-    let currentItems = [];
-    let realtimeChannel = null;
+    let state = loadState();
+    let modalMode = "expense";
 
-    const statusEl = document.getElementById("sync-status");
-    const roleYBtn = document.getElementById("role-y");
-    const roleABtn = document.getElementById("role-a");
-    const hintEl = document.getElementById("section-hint");
-    const titleInput = document.getElementById("item-title");
-    const metaInput = document.getElementById("item-meta");
-    const kindSelect = document.getElementById("item-kind");
-    const formEl = document.getElementById("add-form");
-    const listEl = document.getElementById("items-list");
-    const summaryEl = document.getElementById("summary-box");
-
-    function getOwnerRoleValue() {
-      if (!ROLE_SECTIONS.includes(currentTab)) return "shared";
-      return currentRole === "Ю 🎀" ? "yulia" : "artem";
-    }
-
-    function updateUIControls() {
-      const isY = currentRole === "Ю 🎀";
-      roleYBtn.className = `px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
-        isY ? "bg-pink-500 text-white" : "text-zinc-400 hover:text-white"
-      }`;
-      roleABtn.className = `px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
-        !isY ? "bg-sky-500 text-white" : "text-zinc-400 hover:text-white"
-      }`;
-
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        const active = btn.dataset.tab === currentTab;
-        btn.className = `tab-btn px-3 py-2 rounded-xl whitespace-nowrap transition ${
-          active ? "bg-white text-black font-semibold" : "bg-white/5 text-zinc-300 hover:bg-white/10"
-        }`;
-      });
-
-      const meta = SECTION_META[currentTab];
-      metaInput.placeholder = meta.metaPlaceholder;
-      kindSelect.classList.toggle("hidden", !meta.showKind);
-      hintEl.textContent = meta.shared
-        ? `Спільний розділ «${meta.label}» • Синхронізується між Ю 🎀 та А ⌚️`
-        : `Особистий розділ «${meta.label}» • Активний профіль: ${currentRole}`;
-    }
-
-    function renderItems() {
-      summaryEl.innerHTML = "";
-      if (currentTab === "budget") {
-        let income = 0;
-        let expense = 0;
-        currentItems.forEach((it) => {
-          const val = parseFloat(String(it.meta || "0").replace(/[^0-9.-]/g, "")) || 0;
-          if (it.kind === "income") income += val;
-          else expense += val;
-        });
-        const balance = income - expense;
-        summaryEl.innerHTML = `
-          <div class="grid grid-cols-3 gap-2 bg-[#181b22] border border-white/10 rounded-2xl p-3 text-center">
-            <div>
-              <div class="text-[11px] text-zinc-400">Доходи</div>
-              <div class="text-sm font-bold text-emerald-400">+${income}</div>
-            </div>
-            <div>
-              <div class="text-[11px] text-zinc-400">Витрати</div>
-              <div class="text-sm font-bold text-rose-400">-${expense}</div>
-            </div>
-            <div>
-              <div class="text-[11px] text-zinc-400">Баланс</div>
-              <div class="text-sm font-bold text-white">${balance}</div>
-            </div>
-          </div>
-        `;
-      }
-
-      if (!currentItems.length) {
-        listEl.innerHTML = `
-          <li class="bg-[#181b22]/60 border border-dashed border-white/10 rounded-2xl p-5 text-center text-xs text-zinc-400">
-            Тут поки порожньо. Додай перший запис вище — він одразу збережеться в Supabase.
-          </li>
-        `;
-        return;
-      }
-
-      listEl.innerHTML = "";
-      currentItems.forEach((item) => {
-        const li = document.createElement("li");
-        li.className = "bg-[#181b22] border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3";
-
-        const checkable = ["shopping", "travel", "wishlist", "habits"].includes(currentTab);
-        const done = Boolean(item.done);
-
-        let badge = "";
-        if (currentTab === "budget") {
-          const isInc = item.kind === "income";
-          badge = `<span class="text-xs font-semibold ${isInc ? "text-emerald-400" : "text-rose-400"}">${
-            isInc ? "+" : "-"
-          }${item.meta || 0}</span>`;
-        } else if (item.meta) {
-          badge = `<span class="text-xs text-zinc-400 bg-white/5 px-2 py-0.5 rounded-lg">${item.meta}</span>`;
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          return { ...defaultState, ...JSON.parse(raw) };
         }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(defaultState));
+    }
 
-        li.innerHTML = `
-          <div class="flex items-center gap-3 min-w-0">
-            ${
-              checkable
-                ? `<button type="button" data-toggle="${item.id}" class="w-5 h-5 rounded-full border flex items-center justify-center text-xs shrink-0 ${
-                    done ? "bg-emerald-500 border-emerald-500 text-black font-bold" : "border-zinc-500 text-transparent"
-                  }">✓</button>`
-                : ""
-            }
-            <div class="min-w-0">
-              <div class="text-sm font-medium truncate ${done ? "line-through text-zinc-500" : "text-white"}">${
-          item.title || ""
-        }</div>
-              <div class="text-[11px] text-zinc-500">Додав(ла): ${item.author || currentRole}</div>
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function formatUah(num) {
+      const sign = num < 0 ? "-" : "";
+      const abs = Math.abs(Number(num || 0));
+      return `${sign}${abs.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")} ₴`;
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getFormattedDate() {
+      const now = new Date();
+      const weekdays = ["Неділя", "Понеділок", "Вівторок", "Середа", "Четвер", "П'ятниця", "Субота"];
+      const months = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"];
+      return `${weekdays[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]}`;
+    }
+
+    function renderRoleHeader() {
+      const isY = state.role === "Ю";
+      document.getElementById("roleAvatar").textContent = isY ? "🎀" : "⌚";
+      document.getElementById("roleLabel").innerHTML = isY
+        ? 'Зараз у додатку: Ю 🎀'
+        : 'Зараз у додатку: А ⌚';
+      document.getElementById("otherRoleIcon").textContent = isY ? "⌚" : "🎀";
+    }
+
+    function renderHome() {
+      const isY = state.role === "Ю";
+      const roleEmoji = isY ? "🎀" : "⌚";
+      const remainingShop = state.shopping.filter((i) => !i.done).length;
+      const doneHabits = state.habits.filter((h) => h.done).length;
+      const totalHabits = state.habits.length || 1;
+      const waterPercent = Math.min(100, Math.round((state.waterMl / state.waterGoalMl) * 100));
+
+      const recentHtml = state.expenses
+        .slice(0, 3)
+        .map((item) => {
+          const icon = item.author === "Ю" ? "🎀" : "⌚";
+          const isIncome = item.amount > 0;
+          return `
+            <div class="expense-item">
+              <div class="expense-left">
+                <div class="expense-avatar">${icon}</div>
+                <div style="min-width:0;">
+                  <div class="expense-name">${escapeHtml(item.title)}</div>
+                  <div class="expense-meta">${escapeHtml(item.category)} • ${escapeHtml(item.when)}</div>
+                </div>
+              </div>
+              <div class="expense-sum ${isIncome ? "income" : ""}">
+                ${isIncome ? "+" : ""}${formatUah(item.amount)}
+              </div>
             </div>
+          `;
+        })
+        .join("");
+
+      return `
+        <div class="card">
+          <div class="greeting-row">
+            <div>
+              <div class="date-label">${getFormattedDate()}</div>
+              <h1 class="greeting-title">Привіт, ${state.role} ${roleEmoji}!</h1>
+            </div>
+            <span class="sync-badge">Синхронізовано</span>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
-            ${badge}
-            <button type="button" data-del="${item.id}" class="text-xs text-zinc-500 hover:text-rose-400 px-1.5 py-1" title="Видалити">✕</button>
+
+          <div class="quick-actions">
+            <button type="button" class="quick-btn" onclick="openQuickModal('expense')">
+              <span class="quick-icon">💸</span>
+              <span class="quick-label">+ Витрата</span>
+            </button>
+            <button type="button" class="quick-btn" onclick="openQuickModal('shopping')">
+              <span class="quick-icon">🛍️</span>
+              <span class="quick-label">+ Покупка</span>
+            </button>
+            <button type="button" class="quick-btn water-btn" onclick="addWater(250)">
+              <span class="quick-icon">💧</span>
+              <span class="quick-label">+250 мл води</span>
+            </button>
           </div>
-        `;
+        </div>
 
-        const toggleBtn = li.querySelector("[data-toggle]");
-        if (toggleBtn) {
-          toggleBtn.addEventListener("click", async () => {
-            const { error } = await supabase
-              .from("entries")
-              .update({ done: !done })
-              .eq("id", item.id);
-            if (error) console.error("Помилка оновлення:", error);
-          });
-        }
+        <div class="balance-card">
+          <div class="balance-top">
+            <span class="balance-caption">Спільний баланс пари</span>
+            <span class="together-pill">🎀 + ⌚ разом</span>
+          </div>
+          <div class="balance-amount">${formatUah(state.balance)}</div>
+          <div class="balance-divider"></div>
+          <div class="jars-row" onclick="switchNav('budget')">
+            <span>У банках заощаджень:</span>
+            <span class="jars-value">${formatUah(state.savings)} →</span>
+          </div>
+        </div>
 
-        const delBtn = li.querySelector("[data-del]");
-        delBtn.addEventListener("click", async () => {
-          const { error } = await supabase
-            .from("entries")
-            .delete()
-            .eq("id", item.id);
-          if (error) console.error("Помилка видалення:", error);
-        });
+        <div class="mini-grid">
+          <div class="mini-card" onclick="switchNav('shopping')">
+            <div class="mini-header">
+              <span class="mini-icon">🛒</span>
+              <span class="mini-tag">СПІЛЬНЕ</span>
+            </div>
+            <div class="mini-metric">${remainingShop} поз.</div>
+            <div class="mini-sub">Залишилось купити</div>
+          </div>
 
-        listEl.appendChild(li);
-      });
+          <div class="mini-card" onclick="switchNav('habits')">
+            <div class="mini-header">
+              <span class="mini-icon">${roleEmoji}</span>
+              <span class="mini-tag pink">МОЇ ЦІЛІ</span>
+            </div>
+            <div class="mini-metric">${waterPercent}% води</div>
+            <div class="mini-sub">Звички: ${doneHabits} з ${totalHabits}</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title">Останні витрати пари</h2>
+            <button type="button" class="link-btn" onclick="switchNav('budget')">Усі →</button>
+          </div>
+          <div class="expense-list">
+            ${recentHtml || '<div class="mini-sub">Поки немає витрат</div>'}
+          </div>
+        </div>
+      `;
     }
 
-    async function loadEntries() {
-      statusEl.textContent = "Синхронізація з Supabase...";
-      statusEl.className = "text-xs text-amber-300";
-
-      const ownerRole = getOwnerRoleValue();
-      const { data, error } = await supabase
-        .from("entries")
-        .select("*")
-        .eq("section", currentTab)
-        .eq("owner_role", ownerRole)
-        .order("created_at", { ascending: false });
-
-      if (error) {
-        console.error("Помилка завантаження:", error);
-        statusEl.textContent = "Помилка підключення до Supabase";
-        statusEl.className = "text-xs text-rose-400";
-        return;
-      }
-
-      currentItems = data || [];
-      statusEl.textContent = "Онлайн • Синхронізовано з Supabase";
-      statusEl.className = "text-xs text-emerald-400";
-      renderItems();
-    }
-
-    function subscribeRealtime() {
-      if (realtimeChannel) {
-        supabase.removeChannel(realtimeChannel);
-      }
-
-      realtimeChannel = supabase
-        .channel("entries-live-sync")
-        .on(
-          "postgres_changes",
-          { event: "*", schema: "public", table: "entries" },
-          () => {
-            loadEntries();
-          }
+    function renderShopping() {
+      const rows = state.shopping
+        .map(
+          (item) => `
+          <div class="list-row">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+              <button type="button" class="check-btn" onclick="toggleShopping('${item.id}')">${item.done ? "✅" : "⬜"}</button>
+              <span class="expense-name ${item.done ? "done-text" : ""}">${escapeHtml(item.title)}</span>
+            </div>
+            <button type="button" class="del-mini" onclick="deleteShopping('${item.id}')">×</button>
+          </div>
+        `
         )
-        .subscribe();
+        .join("");
+
+      return `
+        <div class="card sub-card">
+          <h2 class="section-title">Спільні покупки 🛒</h2>
+          <form class="sub-card" onsubmit="addShoppingItem(event)">
+            <input type="text" id="shopInput" placeholder="Що додати до списку покупок?" required />
+            <button type="submit" class="submit-btn">Додати позицію</button>
+          </form>
+          <div class="expense-list" style="margin-top:6px;">
+            ${rows || '<div class="mini-sub">Список покупок порожній</div>'}
+          </div>
+        </div>
+      `;
     }
 
-    async function refreshView() {
-      updateUIControls();
-      await loadEntries();
+    function renderBudget() {
+      const rows = state.expenses
+        .map((item) => {
+          const isIncome = item.amount > 0;
+          return `
+            <div class="list-row">
+              <div style="min-width:0;">
+                <div class="expense-name">${escapeHtml(item.title)}</div>
+                <div class="expense-meta">${escapeHtml(item.category)} • ${escapeHtml(item.when)} • ${escapeHtml(item.author)}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="expense-sum ${isIncome ? "income" : ""}">${isIncome ? "+" : ""}${formatUah(item.amount)}</span>
+                <button type="button" class="del-mini" onclick="deleteExpense('${item.id}')">×</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      return `
+        <div class="balance-card">
+          <div class="balance-top">
+            <span class="balance-caption">Спільний баланс пари</span>
+            <span class="together-pill">🎀 + ⌚ разом</span>
+          </div>
+          <div class="balance-amount">${formatUah(state.balance)}</div>
+          <div class="balance-divider"></div>
+          <div class="jars-row">
+            <span>У банках заощаджень:</span>
+            <span class="jars-value">${formatUah(state.savings)}</span>
+          </div>
+        </div>
+
+        <div class="card sub-card">
+          <h2 class="section-title">Новий запис у бюджет 💳</h2>
+          <form class="sub-card" onsubmit="addBudgetEntry(event)">
+            <input type="text" id="budgetTitleInput" placeholder="Назва (наприклад: Продукти або Зарплата)" required />
+            <div class="input-row">
+              <input type="number" id="budgetAmountInput" placeholder="Сума в ₴" step="any" required />
+              <select id="budgetTypeSelect">
+                <option value="expense">Витрата (-)</option>
+                <option value="income">Дохід (+)</option>
+              </select>
+            </div>
+            <button type="submit" class="submit-btn">Зберегти запис</button>
+          </form>
+        </div>
+
+        <div class="card sub-card">
+          <h2 class="section-title">Історія операцій</h2>
+          <div class="expense-list">${rows}</div>
+        </div>
+      `;
     }
 
-    roleYBtn.addEventListener("click", () => {
-      currentRole = "Ю 🎀";
-      refreshView();
-    });
+    function renderPlans() {
+      const rows = state.plans
+        .map(
+          (p) => `
+          <div class="list-row">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+              <button type="button" class="check-btn" onclick="togglePlan('${p.id}')">${p.done ? "✅" : "⬜"}</button>
+              <div style="min-width:0;">
+                <div class="expense-name ${p.done ? "done-text" : ""}">${escapeHtml(p.title)}</div>
+                <div class="expense-meta">${escapeHtml(p.date)}</div>
+              </div>
+            </div>
+            <button type="button" class="del-mini" onclick="deletePlan('${p.id}')">×</button>
+          </div>
+        `
+        )
+        .join("");
 
-    roleABtn.addEventListener("click", () => {
-      currentRole = "А ⌚️";
-      refreshView();
-    });
+      return `
+        <div class="card sub-card">
+          <h2 class="section-title">Спільні плани та дати 🎁</h2>
+          <form class="sub-card" onsubmit="addPlan(event)">
+            <input type="text" id="planTitleInput" placeholder="Ідея поїздки, зустрічі або подарунка" required />
+            <input type="text" id="planDateInput" placeholder="Коли (наприклад: Вихідні, 14 лютого)" />
+            <button type="submit" class="submit-btn">Додати план</button>
+          </form>
+          <div class="expense-list" style="margin-top:6px;">
+            ${rows || '<div class="mini-sub">Поки немає запланованих подій</div>'}
+          </div>
+        </div>
+      `;
+    }
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        currentTab = btn.dataset.tab;
-        refreshView();
+    function renderHabits() {
+      const waterPercent = Math.min(100, Math.round((state.waterMl / state.waterGoalMl) * 100));
+      const habitRows = state.habits
+        .map(
+          (h) => `
+          <div class="list-row">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button type="button" class="check-btn" onclick="toggleHabit('${h.id}')">${h.done ? "✅" : "⬜"}</button>
+              <span class="expense-name ${h.done ? "done-text" : ""}">${escapeHtml(h.title)}</span>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      return `
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title">Водний баланс 💧</h2>
+            <span class="sync-badge">${state.waterMl} / ${state.waterGoalMl} мл (${waterPercent}%)</span>
+          </div>
+          <div class="habit-bar-wrap">
+            <div class="habit-bar-fill" style="width:${waterPercent}%;"></div>
+          </div>
+          <div class="input-row">
+            <button type="button" class="submit-btn" onclick="addWater(250)">+250 мл</button>
+            <button type="button" class="switch-role-btn" style="justify-content:center;" onclick="resetWater()">Скинути день</button>
+          </div>
+        </div>
+
+        <div class="card sub-card">
+          <h2 class="section-title">Щоденні звички ✨</h2>
+          <div class="expense-list">${habitRows}</div>
+        </div>
+      `;
+    }
+
+    function render() {
+      renderRoleHeader();
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.nav === state.nav);
       });
-    });
 
-    formEl.addEventListener("submit", async (e) => {
+      const root = document.getElementById("viewRoot");
+      if (state.nav === "home") root.innerHTML = renderHome();
+      else if (state.nav === "shopping") root.innerHTML = renderShopping();
+      else if (state.nav === "budget") root.innerHTML = renderBudget();
+      else if (state.nav === "plans") root.innerHTML = renderPlans();
+      else if (state.nav === "habits") root.innerHTML = renderHabits();
+
+      saveState();
+    }
+
+    function switchNav(navKey) {
+      state.nav = navKey;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function addWater(ml) {
+      state.waterMl += ml;
+      const waterHabit = state.habits.find((h) => h.id === "h1");
+      if (waterHabit && state.waterMl >= state.waterGoalMl) {
+        waterHabit.done = true;
+      }
+      render();
+    }
+
+    function resetWater() {
+      state.waterMl = 0;
+      const waterHabit = state.habits.find((h) => h.id === "h1");
+      if (waterHabit) waterHabit.done = false;
+      render();
+    }
+
+    function toggleShopping(id) {
+      const item = state.shopping.find((s) => s.id === id);
+      if (item) item.done = !item.done;
+      render();
+    }
+
+    function deleteShopping(id) {
+      state.shopping = state.shopping.filter((s) => s.id !== id);
+      render();
+    }
+
+    function addShoppingItem(e) {
       e.preventDefault();
-      const title = titleInput.value.trim();
+      const input = document.getElementById("shopInput");
+      const title = input.value.trim();
       if (!title) return;
+      state.shopping.unshift({ id: String(Date.now()), title, done: false });
+      render();
+    }
 
-      const payload = {
-        section: currentTab,
-        owner_role: getOwnerRoleValue(),
-        author: currentRole,
+    function addBudgetEntry(e) {
+      e.preventDefault();
+      const title = document.getElementById("budgetTitleInput").value.trim();
+      const rawAmount = Math.abs(parseFloat(document.getElementById("budgetAmountInput").value || "0"));
+      const type = document.getElementById("budgetTypeSelect").value;
+      if (!title || !rawAmount) return;
+
+      const signed = type === "income" ? rawAmount : -rawAmount;
+      state.balance += signed;
+      state.expenses.unshift({
+        id: String(Date.now()),
         title,
-        meta: metaInput.value.trim(),
-        kind: SECTION_META[currentTab].showKind ? kindSelect.value : null,
-        done: false,
-      };
+        category: type === "income" ? "Дохід" : "Спільне",
+        when: "Сьогодні",
+        amount: signed,
+        author: state.role
+      });
+      render();
+    }
+
+    function deleteExpense(id) {
+      const target = state.expenses.find((x) => x.id === id);
+      if (target) state.balance -= Number(target.amount || 0);
+      state.expenses = state.expenses.filter((x) => x.id !== id);
+      render();
+    }
+
+    function togglePlan(id) {
+      const p = state.plans.find((x) => x.id === id);
+      if (p) p.done = !p.done;
+      render();
+    }
+
+    function deletePlan(id) {
+      state.plans = state.plans.filter((x) => x.id !== id);
+      render();
+    }
+
+    function addPlan(e) {
+      e.preventDefault();
+      const title = document.getElementById("planTitleInput").value.trim();
+      const date = document.getElementById("planDateInput").value.trim() || "Незабаром";
+      if (!title) return;
+      state.plans.unshift({ id: String(Date.now()), title, date, done: false });
+      render();
+    }
+
+    function toggleHabit(id) {
+      const h = state.habits.find((x) => x.id === id);
+      if (h) h.done = !h.done;
+      render();
+    }
+
+    function openQuickModal(mode) {
+      modalMode = mode;
+      const modal = document.getElementById("quickModal");
+      const titleEl = document.getElementById("modalTitle");
+      const titleInput = document.getElementById("modalTitleInput");
+      const budgetRow = document.getElementById("modalBudgetRow");
 
       titleInput.value = "";
-      metaInput.value = "";
+      document.getElementById("modalAmountInput").value = "";
 
-      const { error } = await supabase.from("entries").insert([payload]);
-      if (error) {
-        console.error("Помилка збереження:", error);
-        statusEl.textContent = "Не вдалося зберегти запис";
-        statusEl.className = "text-xs text-rose-400";
-        return;
+      if (mode === "expense") {
+        titleEl.textContent = "Нова витрата 💸";
+        titleInput.placeholder = "Назва (наприклад: Сільпо, Кава)";
+        budgetRow.style.display = "grid";
+      } else {
+        titleEl.textContent = "Нова покупка 🛍️";
+        titleInput.placeholder = "Що купити (наприклад: Вода, Фрукти)";
+        budgetRow.style.display = "none";
       }
 
-      await loadEntries();
+      modal.classList.add("open");
+      setTimeout(() => titleInput.focus(), 60);
+    }
+
+    function closeQuickModal() {
+      document.getElementById("quickModal").classList.remove("open");
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeQuickModal);
+    document.getElementById("quickModal").addEventListener("click", (e) => {
+      if (e.target.id === "quickModal") closeQuickModal();
     });
 
-    subscribeRealtime();
-    refreshView();
+    document.getElementById("modalForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("modalTitleInput").value.trim();
+      if (!title) return;
+
+      if (modalMode === "expense") {
+        const amt = Math.abs(parseFloat(document.getElementById("modalAmountInput").value || "0"));
+        const cat = document.getElementById("modalCategoryInput").value;
+        if (amt > 0) {
+          state.balance -= amt;
+          state.expenses.unshift({
+            id: String(Date.now()),
+            title,
+            category: cat,
+            when: "Сьогодні",
+            amount: -amt,
+            author: state.role
+          });
+        }
+      } else {
+        state.shopping.unshift({
+          id: String(Date.now()),
+          title,
+          done: false
+        });
+      }
+
+      closeQuickModal();
+      render();
+    });
+
+    document.getElementById("switchRoleBtn").addEventListener("click", () => {
+      state.role = state.role === "Ю" ? "А" : "Ю";
+      render();
+    });
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchNav(btn.dataset.nav));
+    });
+
+    render();
   </script>
 </body>
 </html>
