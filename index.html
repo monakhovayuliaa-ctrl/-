@@ -1,10 +1,16 @@
-Ось повний готовий код index.html (v7) з календарним циклом бюджету, архівом попередніх місяців та сталими заощадженнями — можеш сміливо копіювати та вставляти:
 <!DOCTYPE html>
 <html lang="uk">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Наш простір — Telegram Mini App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Наш простір" />
+  <meta name="theme-color" content="#f4f1ee" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%231f2942'/%3E%3Ccircle cx='256' cy='256' r='168' fill='%23fdebf0'/%3E%3Ctext x='256' y='305' font-size='175' text-anchor='middle'%3E%F0%9F%8E%80%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%231f2942'/%3E%3Ccircle cx='256' cy='256' r='168' fill='%23fdebf0'/%3E%3Ctext x='256' y='305' font-size='175' text-anchor='middle'%3E%F0%9F%8E%80%3C/text%3E%3C/svg%3E" />
+  <title>Наш простір</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -37,7 +43,7 @@
 
     body {
       margin: 0;
-      padding: 12px 12px 96px;
+      padding: calc(12px + env(safe-area-inset-top)) 12px calc(96px + env(safe-area-inset-bottom));
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-primary);
@@ -313,10 +319,6 @@
       color: var(--text-secondary);
     }
 
-    .mini-tag.pink {
-      color: var(--accent-pink-text);
-    }
-
     .mini-metric {
       font-size: 17px;
       font-weight: 800;
@@ -424,16 +426,6 @@
       gap: 10px;
     }
 
-    .seg-tabs-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      background: var(--bg-tint);
-      padding: 4px;
-      border-radius: 14px;
-      border: 1px solid #ece7e2;
-    }
-
     .seg-tabs-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -514,7 +506,7 @@
 
     .input-row-4 {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
     }
 
@@ -672,6 +664,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .meal-title {
@@ -721,7 +714,7 @@
       right: 0;
       background: #ffffff;
       border-top: 1px solid #ece7e2;
-      padding: 6px 8px 12px;
+      padding: 6px 8px calc(12px + env(safe-area-inset-bottom));
       z-index: 20;
     }
 
@@ -838,7 +831,7 @@
 
     .toast-banner {
       position: fixed;
-      top: 14px;
+      top: calc(14px + env(safe-area-inset-top));
       left: 50%;
       transform: translateX(-50%);
       background: var(--bg-navy);
@@ -868,8 +861,9 @@
         <div class="avatar-badge" id="roleAvatar">🎀</div>
         <div>
           <div class="space-sub">
-            <span>Наш простір • v7</span>
-            <span class="online-dot"></span>
+            <span>Наш простір • v8</span>
+            <span class="online-dot" id="syncDot"></span>
+            <span id="syncModeLabel">Локально</span>
           </div>
           <div class="active-role-title" id="roleLabel">Зараз у додатку: Ю 🎀</div>
         </div>
@@ -940,20 +934,30 @@
 
   <script>
     const tg = window.Telegram && window.Telegram.WebApp;
+    const hasTgCloud = Boolean(
+      tg &&
+      tg.CloudStorage &&
+      typeof tg.CloudStorage.getItem === "function" &&
+      typeof tg.CloudStorage.setItem === "function"
+    );
+
     if (tg) {
-      tg.ready();
-      tg.expand();
+      try {
+        tg.ready();
+        tg.expand();
+      } catch (e) {}
     }
 
-    const STORAGE_KEY = "nash_prostir_ui_v7";
+    const STORAGE_KEY = "nash_prostir_ui_v8";
+    const LEGACY_KEYS = ["nash_prostir_ui_v7", "nash_prostir_ui_v6"];
 
     const defaultState = {
       role: "Ю",
       nav: "home",
-      homeSection: "shopping", // shopping | menu | chores
-      shopSubTab: "food",     // food | household | auto
-      moreSection: "trips",   // trips | calendar | habits
-      wishlistTab: "me",      // me | him
+      homeSection: "shopping",
+      shopSubTab: "food",
+      moreSection: "trips",
+      wishlistTab: "me",
       balance: 0,
       savings: 0,
       waterMl: 0,
@@ -964,7 +968,7 @@
       homeChores: [],
       habits: [],
       budgetRecords: [],
-      budgetArchive: {}, // { [monthKey]: { monthKey, balance, income, expense, planned, records } }
+      budgetArchive: {},
       activeBudgetMonth: "",
       viewingArchiveMonth: "",
       wishlistMe: [],
@@ -972,13 +976,104 @@
       trips: [],
       calendarEvents: [],
       selectedMenuDate: "",
-      menuPlan: {} // { [dateKey]: { breakfast: {...}, lunch: {...}, snack: {...}, dinner: {...} } }
+      menuPlan: {},
+      updatedAt: 0
     };
 
-    let state = loadState();
-    let modalMode = "expense";
-    let pendingTripPhoto = "";
-    let pendingWishPhoto = "";
+    const FOOD_KBJU_DB = [
+      { keys: ["яйц", "яйце", "яйця"], perUnit: true, unitWeight: 55, kcal: 155, p: 12.7, f: 11.5, c: 0.7 },
+      { keys: ["куряч", "філе кур", "грудк"], kcal: 113, p: 23.6, f: 1.9, c: 0.4 },
+      { keys: ["стегно кур", "куряче стегно"], kcal: 185, p: 19.5, f: 11.8, c: 0.0 },
+      { keys: ["індич", "філе інд"], kcal: 115, p: 24.0, f: 1.5, c: 0.0 },
+      { keys: ["ялович", "телятин"], kcal: 187, p: 18.9, f: 12.4, c: 0.0 },
+      { keys: ["лосось", "сьомг", "форель"], kcal: 208, p: 20.4, f: 13.4, c: 0.0 },
+      { keys: ["тунець"], kcal: 130, p: 29.0, f: 1.0, c: 0.0 },
+      { keys: ["креветк"], kcal: 99, p: 20.9, f: 1.7, c: 0.2 },
+      { keys: ["вівсян", "геркулес"], kcal: 352, p: 12.3, f: 6.2, c: 61.8 },
+      { keys: ["гречк", "гречан"], kcal: 308, p: 12.6, f: 3.3, c: 57.1 },
+      { keys: ["рис"], kcal: 344, p: 6.7, f: 0.7, c: 78.9 },
+      { keys: ["макарон", "паста", "спагет"], kcal: 344, p: 10.4, f: 1.1, c: 71.5 },
+      { keys: ["хліб", "тост"], kcal: 245, p: 8.1, f: 3.2, c: 48.0 },
+      { keys: ["лаваш"], kcal: 236, p: 7.9, f: 1.0, c: 47.6 },
+      { keys: ["сир кисломолоч", "творог"], kcal: 121, p: 17.2, f: 5.0, c: 1.8 },
+      { keys: ["сир тверд", "моцарел", "пармезан", "сулугуні"], kcal: 320, p: 24.0, f: 25.0, c: 1.0 },
+      { keys: ["молоко"], kcal: 54, p: 2.9, f: 2.5, c: 4.8 },
+      { keys: ["йогурт грецьк", "грецький йогурт"], kcal: 66, p: 8.0, f: 2.0, c: 4.0 },
+      { keys: ["йогурт"], kcal: 68, p: 4.3, f: 2.5, c: 6.8 },
+      { keys: ["сметан"], kcal: 162, p: 2.8, f: 15.0, c: 3.4 },
+      { keys: ["вершк"], kcal: 205, p: 2.8, f: 20.0, c: 3.7 },
+      { keys: ["масло вершк"], kcal: 748, p: 0.5, f: 82.5, c: 0.8 },
+      { keys: ["олія", "оливк"], kcal: 884, p: 0.0, f: 99.8, c: 0.0 },
+      { keys: ["авокадо"], kcal: 160, p: 2.0, f: 14.7, c: 8.5 },
+      { keys: ["банан"], kcal: 89, p: 1.1, f: 0.3, c: 22.8 },
+      { keys: ["яблук"], kcal: 52, p: 0.3, f: 0.2, c: 13.8 },
+      { keys: ["ягод", "лохин", "полуниц", "малин"], kcal: 45, p: 0.9, f: 0.4, c: 9.5 },
+      { keys: ["помідор", "томат"], kcal: 20, p: 1.1, f: 0.2, c: 3.7 },
+      { keys: ["огірок", "огірк"], kcal: 15, p: 0.8, f: 0.1, c: 2.8 },
+      { keys: ["картопл"], kcal: 77, p: 2.0, f: 0.4, c: 16.3 },
+      { keys: ["брокол", "броккол"], kcal: 34, p: 2.8, f: 0.4, c: 6.6 },
+      { keys: ["перець болг", "солодкий перець"], kcal: 27, p: 1.3, f: 0.1, c: 5.3 },
+      { keys: ["шампіньйон", "печериц", "гриб"], kcal: 22, p: 3.1, f: 0.3, c: 3.3 },
+      { keys: ["горіх", "мигдаль", "кеш'ю", "волоськ"], kcal: 610, p: 18.0, f: 53.0, c: 14.0 },
+      { keys: ["арахісов"], kcal: 588, p: 25.0, f: 50.0, c: 20.0 },
+      { keys: ["мед"], kcal: 329, p: 0.8, f: 0.0, c: 81.5 },
+      { keys: ["шоколад"], kcal: 545, p: 6.2, f: 35.4, c: 48.2 },
+      { keys: ["протеїн"], kcal: 380, p: 78.0, f: 5.0, c: 6.0 }
+    ];
+
+    function estimateKbjuFromNameAndQty(name, qtyStr) {
+      const lowName = String(name || "").toLowerCase().trim();
+      if (!lowName) return null;
+      const entry = FOOD_KBJU_DB.find((item) => item.keys.some((k) => lowName.includes(k)));
+      if (!entry) return null;
+
+      const rawQty = String(qtyStr || "").toLowerCase().replace(",", ".").trim();
+      const numMatch = rawQty.match(/(\d+(?:\.\d+)?)/);
+      const numVal = numMatch ? parseFloat(numMatch[1]) : null;
+
+      let grams = 100;
+      if (numVal !== null && !Number.isNaN(numVal)) {
+        if (rawQty.includes("шт") || rawQty.includes("яйц")) {
+          grams = numVal * (entry.unitWeight || 100);
+        } else if (rawQty.includes("кг") || (rawQty.includes("л") && !rawQty.includes("мл"))) {
+          grams = numVal * 1000;
+        } else if (rawQty.includes("ст.л") || rawQty.includes("ложк")) {
+          grams = numVal * 15;
+        } else if (rawQty.includes("ч.л")) {
+          grams = numVal * 5;
+        } else {
+          grams = numVal;
+        }
+      } else if (entry.perUnit) {
+        grams = entry.unitWeight || 55;
+      }
+
+      const factor = grams / 100;
+      return {
+        kcal: Math.round(entry.kcal * factor),
+        p: Math.round(entry.p * factor * 10) / 10,
+        f: Math.round(entry.f * factor * 10) / 10,
+        c: Math.round(entry.c * factor * 10) / 10
+      };
+    }
+
+    function autoFillMealKbju(mealKey) {
+      const nameEl = document.getElementById(`ingName_${mealKey}`);
+      const qtyEl = document.getElementById(`ingQty_${mealKey}`);
+      const kcalEl = document.getElementById(`ingKcal_${mealKey}`);
+      const pEl = document.getElementById(`ingP_${mealKey}`);
+      const fEl = document.getElementById(`ingF_${mealKey}`);
+      const cEl = document.getElementById(`ingC_${mealKey}`);
+      if (!nameEl || !kcalEl) return;
+
+      const est = estimateKbjuFromNameAndQty(nameEl.value, qtyEl ? qtyEl.value : "");
+      if (est) {
+        kcalEl.value = est.kcal;
+        pEl.value = est.p;
+        fEl.value = est.f;
+        cEl.value = est.c;
+      }
+    }
 
     function getTodayDateKey() {
       const d = new Date();
@@ -986,6 +1081,140 @@
       const mm = String(d.getMonth() + 1).padStart(2, "0");
       const dd = String(d.getDate()).padStart(2, "0");
       return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function getCurrentMonthKey() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      return `${yyyy}-${mm}`;
+    }
+
+    function normalizeLoadedState(parsed) {
+      const merged = { ...defaultState, ...(parsed || {}) };
+      if (!merged.selectedMenuDate) merged.selectedMenuDate = getTodayDateKey();
+      if (!merged.activeBudgetMonth) merged.activeBudgetMonth = getCurrentMonthKey();
+      if (!merged.updatedAt) merged.updatedAt = 0;
+      return merged;
+    }
+
+    function readLocalStorageState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return normalizeLoadedState(JSON.parse(raw));
+        for (const oldKey of LEGACY_KEYS) {
+          const oldRaw = localStorage.getItem(oldKey);
+          if (oldRaw) {
+            const migrated = normalizeLoadedState(JSON.parse(oldRaw));
+            migrated.updatedAt = Date.now();
+            return migrated;
+          }
+        }
+      } catch (e) {}
+      const init = JSON.parse(JSON.stringify(defaultState));
+      init.selectedMenuDate = getTodayDateKey();
+      init.activeBudgetMonth = getCurrentMonthKey();
+      return init;
+    }
+
+    let state = readLocalStorageState();
+    syncCalendarMonthRollover();
+
+    let modalMode = "expense";
+    let pendingTripPhoto = "";
+    let pendingWishPhoto = "";
+
+    function updateSyncIndicator(modeText, isOk = true) {
+      const labelEl = document.getElementById("syncModeLabel");
+      const dotEl = document.getElementById("syncDot");
+      if (labelEl) labelEl.textContent = modeText;
+      if (dotEl) dotEl.style.background = isOk ? "#20a464" : "#e26d8d";
+    }
+
+    function writeLocalStorageOnly() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function saveToTelegramCloud(serialized) {
+      if (!hasTgCloud) return;
+      const chunkSize = 3500;
+      const totalChunks = Math.max(1, Math.ceil(serialized.length / chunkSize));
+
+      tg.CloudStorage.setItem("np_v8_count", String(totalChunks), (err) => {
+        if (err) {
+          updateSyncIndicator("Локально", false);
+          return;
+        }
+        for (let i = 0; i < totalChunks; i++) {
+          const part = serialized.slice(i * chunkSize, (i + 1) * chunkSize);
+          tg.CloudStorage.setItem(`np_v8_p_${i}`, part, (partErr) => {
+            if (partErr) updateSyncIndicator("Локально", false);
+          });
+        }
+        updateSyncIndicator("TG Хмара", true);
+      });
+    }
+
+    function loadFromTelegramCloud(onDone) {
+      if (!hasTgCloud) {
+        updateSyncIndicator("Пристрій", true);
+        if (onDone) onDone(null);
+        return;
+      }
+
+      tg.CloudStorage.getItem("np_v8_count", (err, countStr) => {
+        if (err || !countStr) {
+          updateSyncIndicator("TG Хмара", true);
+          if (onDone) onDone(null);
+          return;
+        }
+        const n = parseInt(countStr, 10) || 0;
+        if (n <= 0) {
+          updateSyncIndicator("TG Хмара", true);
+          if (onDone) onDone(null);
+          return;
+        }
+
+        const parts = new Array(n).fill("");
+        let loaded = 0;
+        let failed = false;
+
+        for (let i = 0; i < n; i++) {
+          tg.CloudStorage.getItem(`np_v8_p_${i}`, (pErr, val) => {
+            if (failed) return;
+            if (pErr) {
+              failed = true;
+              updateSyncIndicator("Локально", false);
+              if (onDone) onDone(null);
+              return;
+            }
+            parts[i] = val || "";
+            loaded++;
+            if (loaded === n) {
+              try {
+                const fullJson = parts.join("");
+                const parsed = normalizeLoadedState(JSON.parse(fullJson));
+                updateSyncIndicator("TG Хмара", true);
+                if (onDone) onDone(parsed);
+              } catch (parseErr) {
+                updateSyncIndicator("TG Хмара", true);
+                if (onDone) onDone(null);
+              }
+            }
+          });
+        }
+      });
+    }
+
+    function saveState() {
+      state.updatedAt = Date.now();
+      const serialized = JSON.stringify(state);
+      writeLocalStorageOnly();
+      if (hasTgCloud) {
+        saveToTelegramCloud(serialized);
+      }
     }
 
     function ensureMenuDay(dateKey) {
@@ -998,30 +1227,6 @@
         };
       }
       return state.menuPlan[dateKey];
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          const merged = { ...defaultState, ...parsed };
-          if (!merged.selectedMenuDate) merged.selectedMenuDate = getTodayDateKey();
-          state = merged;
-          syncCalendarMonthRollover();
-          return state;
-        }
-      } catch (e) {}
-      const init = JSON.parse(JSON.stringify(defaultState));
-      init.selectedMenuDate = getTodayDateKey();
-      init.activeBudgetMonth = getCurrentMonthKey();
-      return init;
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
     }
 
     function showToast(msg) {
@@ -1061,13 +1266,6 @@
       );
     }
 
-    function getCurrentMonthKey() {
-      const d = new Date();
-      const yyyy = d.getFullYear();
-      const mm = String(d.getMonth() + 1).padStart(2, "0");
-      return `${yyyy}-${mm}`;
-    }
-
     function formatMonthLabel(monthKey) {
       if (!monthKey || !/^\d{4}-\d{2}$/.test(monthKey)) return monthKey || "";
       const [y, m] = monthKey.split("-");
@@ -1103,8 +1301,6 @@
           planned: metrics.planned,
           records: JSON.parse(JSON.stringify(state.budgetRecords || []))
         };
-        // У новому календарному місяці обнуляємо поточний залишок і місячні операції,
-        // але зберігаємо заощадження сталими
         state.budgetRecords = [];
         state.balance = 0;
         state.activeBudgetMonth = currentKey;
@@ -1133,6 +1329,38 @@
     function setViewingArchiveMonth(val) {
       state.viewingArchiveMonth = val || "";
       render();
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `nash-prostir-${getTodayDateKey()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Резервну копію збережено");
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          state = normalizeLoadedState(parsed);
+          state.updatedAt = Date.now();
+          syncCalendarMonthRollover();
+          render();
+          showToast("Дані успішно відновлено");
+        } catch (e) {
+          showToast("Некоректний файл копії");
+        }
+      };
+      reader.readAsText(file);
     }
 
     function renderRoleHeader() {
@@ -1184,7 +1412,7 @@
               <div class="date-label">${getFormattedDate()}</div>
               <h1 class="greeting-title">Привіт, ${state.role} ${roleEmoji}!</h1>
             </div>
-            <span class="sync-badge">Синхронізовано</span>
+            <span class="sync-badge">${hasTgCloud ? "TG Cloud активний" : "Автозбереження"}</span>
           </div>
 
           <div class="quick-actions">
@@ -1336,6 +1564,20 @@
           { key: "dinner", label: "🌙 Вечеря" }
         ];
 
+        const dayTotals = mealDefs.reduce(
+          (acc, m) => {
+            const list = (dayPlan[m.key] && dayPlan[m.key].ingredients) || [];
+            list.forEach((ing) => {
+              acc.kcal += Number(ing.kcal || 0);
+              acc.p += Number(ing.p || 0);
+              acc.f += Number(ing.f || 0);
+              acc.c += Number(ing.c || 0);
+            });
+            return acc;
+          },
+          { kcal: 0, p: 0, f: 0, c: 0 }
+        );
+
         const mealsHtml = mealDefs
           .map((m) => {
             const mealData = dayPlan[m.key] || { dishName: "", ingredients: [] };
@@ -1383,22 +1625,23 @@
                   ${mealData.dishName ? `<div class="dish-subtitle" style="margin-top:6px;">🍽️ ${escapeHtml(mealData.dishName)}</div>` : ""}
                 </div>
 
-                <div class="expense-meta">Інгредієнти та КБЖВ (обирай галочкою — автоматично перенесуться в «Продукти»):</div>
+                <div class="expense-meta">Інгредієнти та КБЖВ (впиши продукт і вагу — порахується автоматично):</div>
                 <div class="expense-list">
                   ${ingListHtml || '<div class="mini-sub">Інгредієнтів ще немає. Додай перший нижче.</div>'}
                 </div>
 
                 <form class="sub-card" style="gap:6px;margin-top:2px;" onsubmit="addMealIngredient(event,'${dateKey}','${m.key}')">
+                  <div class="input-row">
+                    <input type="text" class="compact-input" id="ingName_${m.key}" placeholder="Продукт (напр. Куряче філе, Яйця)" oninput="autoFillMealKbju('${m.key}')" required />
+                    <input type="text" class="compact-input" id="ingQty_${m.key}" placeholder="Вага / шт (150 г, 2 шт)" oninput="autoFillMealKbju('${m.key}')" />
+                  </div>
                   <div class="input-row-4">
-                    <input type="text" class="compact-input" id="ingName_${m.key}" placeholder="Інгредієнт (напр. Яйця)" required />
                     <input type="number" class="compact-input" id="ingKcal_${m.key}" placeholder="Ккал" step="any" />
                     <input type="number" class="compact-input" id="ingP_${m.key}" placeholder="Б (г)" step="any" />
-                    <input type="number" class="compact-input" id="ingFC_${m.key}" placeholder="Ж/В (г)" step="any" />
+                    <input type="number" class="compact-input" id="ingF_${m.key}" placeholder="Ж (г)" step="any" />
+                    <input type="number" class="compact-input" id="ingC_${m.key}" placeholder="В (г)" step="any" />
                   </div>
-                  <div class="input-row">
-                    <input type="text" class="compact-input" id="ingQty_${m.key}" placeholder="Кількість (напр. 2 шт, 150 г)" />
-                    <button type="submit" class="pink-btn">+ Додати інгредієнт</button>
-                  </div>
+                  <button type="submit" class="pink-btn">+ Додати інгредієнт</button>
                 </form>
 
                 ${
@@ -1413,7 +1656,10 @@
 
         bodyHtml = `
           <div class="card" style="background:#faf8f6;padding:12px;">
-            <div class="expense-meta" style="margin-bottom:6px;">Дата меню (підтягнуто календар):</div>
+            <div class="section-head" style="margin-bottom:6px;">
+              <span class="expense-meta">Дата меню:</span>
+              <span class="kbju-pill">За день: ${Math.round(dayTotals.kcal)} ккал • Б ${dayTotals.p.toFixed(1)} Ж ${dayTotals.f.toFixed(1)} В ${dayTotals.c.toFixed(1)}</span>
+            </div>
             <div style="display:flex;gap:8px;align-items:center;">
               <input type="date" id="menuDatePicker" value="${dateKey}" onchange="setMenuDate(this.value)" />
               <button type="button" class="soft-btn" onclick="setMenuDate('${getTodayDateKey()}')">Сьогодні</button>
@@ -1776,6 +2022,17 @@
         <div class="expense-list" style="margin-top:4px;">
           ${habitRows || '<div class="mini-sub">Звичок поки немає. Додай першу звичку вище.</div>'}
         </div>
+
+        <div class="card" style="background:#faf8f6;padding:12px;margin-top:4px;">
+          <div class="sub-section-title" style="margin-bottom:6px;">Резервна копія даних 💾</div>
+          <div class="input-row">
+            <button type="button" class="soft-btn" onclick="exportBackupJson()">Експорт (.json)</button>
+            <label class="soft-btn" style="text-align:center;cursor:pointer;">
+              Імпорт (.json)
+              <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackupJson(event)" />
+            </label>
+          </div>
+        </div>
       `;
     }
 
@@ -1893,18 +2150,19 @@
       const nameEl = document.getElementById(`ingName_${mealKey}`);
       const kcalEl = document.getElementById(`ingKcal_${mealKey}`);
       const pEl = document.getElementById(`ingP_${mealKey}`);
-      const fcEl = document.getElementById(`ingFC_${mealKey}`);
+      const fEl = document.getElementById(`ingF_${mealKey}`);
+      const cEl = document.getElementById(`ingC_${mealKey}`);
       const qtyEl = document.getElementById(`ingQty_${mealKey}`);
 
       const name = (nameEl.value || "").trim();
       if (!name) return;
-
-      const kcal = parseFloat(kcalEl.value || "0") || 0;
-      const p = parseFloat(pEl.value || "0") || 0;
-      const fcParts = String(fcEl.value || "0").split(/[\/,;\s]+/);
-      const f = parseFloat(fcParts[0] || "0") || 0;
-      const c = parseFloat(fcParts[1] || "0") || 0;
       const qty = (qtyEl.value || "").trim();
+
+      const est = estimateKbjuFromNameAndQty(name, qty);
+      const kcal = kcalEl.value !== "" ? (parseFloat(kcalEl.value) || 0) : (est ? est.kcal : 0);
+      const p = pEl.value !== "" ? (parseFloat(pEl.value) || 0) : (est ? est.p : 0);
+      const f = fEl.value !== "" ? (parseFloat(fEl.value) || 0) : (est ? est.f : 0);
+      const c = cEl.value !== "" ? (parseFloat(cEl.value) || 0) : (est ? est.c : 0);
 
       const dayPlan = ensureMenuDay(dateKey);
 
@@ -2334,7 +2592,19 @@
     });
 
     render();
+
+    if (hasTgCloud) {
+      loadFromTelegramCloud((cloudState) => {
+        if (cloudState && Number(cloudState.updatedAt || 0) >= Number(state.updatedAt || 0)) {
+          state = cloudState;
+          syncCalendarMonthRollover();
+          writeLocalStorageOnly();
+          render();
+        } else if (state.updatedAt > 0) {
+          saveToTelegramCloud(JSON.stringify(state));
+        }
+      });
+    }
   </script>
 </body>
 </html>
-
