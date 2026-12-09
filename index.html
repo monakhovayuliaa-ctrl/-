@@ -1,3 +1,4 @@
+Ось повний готовий код index.html (v7) з календарним циклом бюджету, архівом попередніх місяців та сталими заощадженнями — можеш сміливо копіювати та вставляти:
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -56,7 +57,7 @@
       border-radius: var(--radius-xl);
       padding: 16px;
       box-shadow: var(--shadow-card);
-      border: 1px solid rgba(236, 231, 226, 0.7);
+      border: 1px solid rgba(236, 231, 226, 0.75);
     }
 
     .top-bar {
@@ -242,10 +243,10 @@
     }
 
     .balance-amount {
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .balance-divider {
@@ -284,7 +285,7 @@
       border-radius: var(--radius-lg);
       padding: 14px;
       box-shadow: var(--shadow-card);
-      border: 1px solid rgba(236, 231, 226, 0.7);
+      border: 1px solid rgba(236, 231, 226, 0.75);
       cursor: pointer;
       transition: transform 0.12s ease;
     }
@@ -297,7 +298,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .mini-icon {
@@ -317,7 +318,7 @@
     }
 
     .mini-metric {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       color: var(--text-primary);
       margin-bottom: 3px;
@@ -326,6 +327,7 @@
     .mini-sub {
       font-size: 11px;
       color: var(--text-secondary);
+      line-height: 1.35;
     }
 
     .section-head {
@@ -333,12 +335,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .section-title {
       margin: 0;
       font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .sub-section-title {
+      margin: 0;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--text-primary);
     }
@@ -356,7 +365,7 @@
     .expense-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .expense-item {
@@ -389,9 +398,7 @@
       font-size: 13px;
       font-weight: 700;
       color: var(--text-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      word-break: break-word;
     }
 
     .expense-meta {
@@ -417,10 +424,20 @@
       gap: 10px;
     }
 
-    .seg-tabs {
+    .seg-tabs-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: var(--bg-tint);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid #ece7e2;
+    }
+
+    .seg-tabs-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      gap: 5px;
       background: var(--bg-tint);
       padding: 4px;
       border-radius: 14px;
@@ -441,12 +458,13 @@
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 8px 6px;
+      padding: 8px 4px;
       border-radius: 10px;
       cursor: pointer;
       transition: all 0.15s ease;
+      line-height: 1.2;
     }
 
     .seg-btn.active {
@@ -494,18 +512,30 @@
       gap: 8px;
     }
 
-    input, select {
+    .input-row-4 {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 6px;
+    }
+
+    input, select, textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 12px;
       border: 1px solid #e4ded8;
       background: #faf8f6;
       font-size: 13px;
+      font-family: inherit;
       color: var(--text-primary);
       outline: none;
     }
 
-    input:focus, select:focus {
+    input.compact-input {
+      padding: 8px 9px;
+      font-size: 12px;
+    }
+
+    input:focus, select:focus, textarea:focus {
       border-color: var(--accent-pink);
     }
 
@@ -517,6 +547,17 @@
       font-size: 13px;
       font-weight: 700;
       padding: 11px 14px;
+      cursor: pointer;
+    }
+
+    .pink-btn {
+      border: none;
+      border-radius: 12px;
+      background: var(--accent-pink);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 12px;
       cursor: pointer;
     }
 
@@ -548,7 +589,8 @@
       background: transparent;
       font-size: 16px;
       cursor: pointer;
-      padding: 0 4px 0 0;
+      padding: 0 2px 0 0;
+      flex-shrink: 0;
     }
 
     .done-text {
@@ -561,10 +603,11 @@
       background: var(--bg-pink-soft);
       color: var(--accent-pink-text);
       border-radius: 8px;
-      padding: 4px 8px;
+      padding: 5px 8px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .habit-bar-wrap {
@@ -583,6 +626,94 @@
       transition: width 0.25s ease;
     }
 
+    .media-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid #e8e2dc;
+      flex-shrink: 0;
+      background: #f2eee9;
+    }
+
+    .wish-card-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #faf8f6;
+      border: 1px solid #efeae5;
+    }
+
+    .wish-link {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-pink-text);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .meal-block {
+      border: 1px solid #efeae5;
+      background: #fcfbfa;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .meal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .meal-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .kbju-pill {
+      background: var(--bg-pink-soft);
+      color: var(--accent-pink-text);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .dish-subtitle {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--bg-navy);
+      padding-left: 2px;
+    }
+
+    .ing-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #ece7e2;
+      font-size: 12px;
+    }
+
+    .ing-kbju {
+      font-size: 11px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -590,7 +721,7 @@
       right: 0;
       background: #ffffff;
       border-top: 1px solid #ece7e2;
-      padding: 6px 6px 12px;
+      padding: 6px 8px 12px;
       z-index: 20;
     }
 
@@ -598,22 +729,22 @@
       max-width: 440px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 2px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
     }
 
     .nav-btn {
       border: none;
       background: transparent;
-      border-radius: 11px;
-      padding: 6px 1px;
+      border-radius: 12px;
+      padding: 7px 2px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       color: var(--text-secondary);
-      font-size: 9px;
+      font-size: 10px;
       font-weight: 600;
       transition: background 0.15s ease, color 0.15s ease;
     }
@@ -625,8 +756,35 @@
     }
 
     .nav-icon {
-      font-size: 14px;
+      font-size: 16px;
       line-height: 1.1;
+    }
+
+    .more-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .more-tile {
+      border: 1px solid #ece7e2;
+      background: #faf8f6;
+      border-radius: 14px;
+      padding: 12px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .more-tile.active {
+      background: var(--bg-pink-soft);
+      border-color: #f6c9d6;
+      color: var(--accent-pink-text);
     }
 
     .modal-backdrop {
@@ -677,16 +835,40 @@
       font-size: 16px;
       cursor: pointer;
     }
+
+    .toast-banner {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-navy);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 20px rgba(23, 32, 53, 0.25);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+    }
   </style>
 </head>
 <body>
+  <div class="toast-banner" id="toastBanner"></div>
+
   <div class="container">
     <div class="card top-bar">
       <div class="role-left">
         <div class="avatar-badge" id="roleAvatar">🎀</div>
         <div>
           <div class="space-sub">
-            <span>Наш простір</span>
+            <span>Наш простір • v7</span>
             <span class="online-dot"></span>
           </div>
           <div class="active-role-title" id="roleLabel">Зараз у додатку: Ю 🎀</div>
@@ -701,7 +883,7 @@
     <div id="viewRoot"></div>
   </div>
 
-  <nav class="bottom-nav" aria-label="Навігація">
+  <nav class="bottom-nav" aria-label="Головна навігація">
     <div class="bottom-nav-inner">
       <button type="button" class="nav-btn active" data-nav="home">
         <span class="nav-icon">🏠</span>
@@ -709,7 +891,7 @@
       </button>
       <button type="button" class="nav-btn" data-nav="homeSpace">
         <span class="nav-icon">🏡</span>
-        <span>Будинок</span>
+        <span>Дім</span>
       </button>
       <button type="button" class="nav-btn" data-nav="budget">
         <span class="nav-icon">💳</span>
@@ -719,17 +901,9 @@
         <span class="nav-icon">💝</span>
         <span>Вішліст</span>
       </button>
-      <button type="button" class="nav-btn" data-nav="trips">
-        <span class="nav-icon">✈️</span>
-        <span>Подорожі</span>
-      </button>
-      <button type="button" class="nav-btn" data-nav="calendar">
-        <span class="nav-icon">📅</span>
-        <span>Календар</span>
-      </button>
-      <button type="button" class="nav-btn" data-nav="habits">
-        <span class="nav-icon">✨</span>
-        <span>Звички</span>
+      <button type="button" class="nav-btn" data-nav="more">
+        <span class="nav-icon">⋯</span>
+        <span>Ще</span>
       </button>
     </div>
   </nav>
@@ -745,11 +919,18 @@
         <div class="input-row" id="modalBudgetRow">
           <input type="number" id="modalAmountInput" placeholder="Сума в ₴" step="any" />
           <select id="modalCategoryInput">
-            <option value="Побут/продукти">Побут/продукти</option>
+            <option value="Продукти">Продукти</option>
+            <option value="Побут">Побут</option>
             <option value="Авто">Авто</option>
             <option value="Кава та дозвілля">Кава та дозвілля</option>
-            <option value="Дім">Дім</option>
             <option value="Інше">Інше</option>
+          </select>
+        </div>
+        <div id="modalShopCatRow" style="display:none;">
+          <select id="modalShopCatInput">
+            <option value="food">Продукти</option>
+            <option value="household">Побут</option>
+            <option value="auto">Авто</option>
           </select>
         </div>
         <button type="submit" class="submit-btn" id="modalSubmitBtn">Зберегти</button>
@@ -764,45 +945,91 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "nash_prostir_ui_v3";
+    const STORAGE_KEY = "nash_prostir_ui_v7";
 
     const defaultState = {
       role: "Ю",
       nav: "home",
-      homeTab: "shopping",
-      wishlistTab: "me",
+      homeSection: "shopping", // shopping | menu | chores
+      shopSubTab: "food",     // food | household | auto
+      moreSection: "trips",   // trips | calendar | habits
+      wishlistTab: "me",      // me | him
       balance: 0,
       savings: 0,
       waterMl: 0,
       waterGoalMl: 2000,
-      shoppingItems: [],
-      autoItems: [],
+      shopFood: [],
+      shopHousehold: [],
+      shopAuto: [],
       homeChores: [],
       habits: [],
       budgetRecords: [],
+      budgetArchive: {}, // { [monthKey]: { monthKey, balance, income, expense, planned, records } }
+      activeBudgetMonth: "",
+      viewingArchiveMonth: "",
       wishlistMe: [],
       wishlistHim: [],
       trips: [],
-      calendarEvents: []
+      calendarEvents: [],
+      selectedMenuDate: "",
+      menuPlan: {} // { [dateKey]: { breakfast: {...}, lunch: {...}, snack: {...}, dinner: {...} } }
     };
 
     let state = loadState();
     let modalMode = "expense";
+    let pendingTripPhoto = "";
+    let pendingWishPhoto = "";
+
+    function getTodayDateKey() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function ensureMenuDay(dateKey) {
+      if (!state.menuPlan[dateKey]) {
+        state.menuPlan[dateKey] = {
+          breakfast: { dishName: "", ingredients: [] },
+          lunch: { dishName: "", ingredients: [] },
+          snack: { dishName: "", ingredients: [] },
+          dinner: { dishName: "", ingredients: [] }
+        };
+      }
+      return state.menuPlan[dateKey];
+    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          return { ...defaultState, ...JSON.parse(raw) };
+          const parsed = JSON.parse(raw);
+          const merged = { ...defaultState, ...parsed };
+          if (!merged.selectedMenuDate) merged.selectedMenuDate = getTodayDateKey();
+          state = merged;
+          syncCalendarMonthRollover();
+          return state;
         }
       } catch (e) {}
-      return JSON.parse(JSON.stringify(defaultState));
+      const init = JSON.parse(JSON.stringify(defaultState));
+      init.selectedMenuDate = getTodayDateKey();
+      init.activeBudgetMonth = getCurrentMonthKey();
+      return init;
     }
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
     }
 
     function formatUah(num) {
@@ -812,7 +1039,7 @@
     }
 
     function escapeHtml(text) {
-      return String(text)
+      return String(text || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -824,6 +1051,88 @@
       const weekdays = ["Неділя", "Понеділок", "Вівторок", "Середа", "Четвер", "П'ятниця", "Субота"];
       const months = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"];
       return `${weekdays[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]}`;
+    }
+
+    function getTotalShopRemaining() {
+      return (
+        state.shopFood.filter((i) => !i.done).length +
+        state.shopHousehold.filter((i) => !i.done).length +
+        state.shopAuto.filter((i) => !i.done).length
+      );
+    }
+
+    function getCurrentMonthKey() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      return `${yyyy}-${mm}`;
+    }
+
+    function formatMonthLabel(monthKey) {
+      if (!monthKey || !/^\d{4}-\d{2}$/.test(monthKey)) return monthKey || "";
+      const [y, m] = monthKey.split("-");
+      const names = [
+        "Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень",
+        "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"
+      ];
+      const idx = Math.max(0, Math.min(11, parseInt(m, 10) - 1));
+      return `${names[idx]} ${y}`;
+    }
+
+    function getMonthMetrics(records) {
+      const list = Array.isArray(records) ? records : [];
+      const income = list.filter((r) => r.kind === "income").reduce((acc, r) => acc + Number(r.amount || 0), 0);
+      const expense = list.filter((r) => r.kind === "expense").reduce((acc, r) => acc + Number(r.amount || 0), 0);
+      const planned = list.filter((r) => r.kind === "planned").reduce((acc, r) => acc + Number(r.amount || 0), 0);
+      return { income, expense, planned };
+    }
+
+    function syncCalendarMonthRollover() {
+      const currentKey = getCurrentMonthKey();
+      if (!state.activeBudgetMonth) {
+        state.activeBudgetMonth = currentKey;
+      }
+      if (state.activeBudgetMonth !== currentKey) {
+        const prevKey = state.activeBudgetMonth;
+        const metrics = getMonthMetrics(state.budgetRecords);
+        state.budgetArchive[prevKey] = {
+          monthKey: prevKey,
+          balance: Number(state.balance || 0),
+          income: metrics.income,
+          expense: metrics.expense,
+          planned: metrics.planned,
+          records: JSON.parse(JSON.stringify(state.budgetRecords || []))
+        };
+        // У новому календарному місяці обнуляємо поточний залишок і місячні операції,
+        // але зберігаємо заощадження сталими
+        state.budgetRecords = [];
+        state.balance = 0;
+        state.activeBudgetMonth = currentKey;
+        state.viewingArchiveMonth = "";
+      }
+    }
+
+    function archiveCurrentMonthNow() {
+      const curKey = state.activeBudgetMonth || getCurrentMonthKey();
+      const metrics = getMonthMetrics(state.budgetRecords);
+      state.budgetArchive[curKey] = {
+        monthKey: curKey,
+        balance: Number(state.balance || 0),
+        income: metrics.income,
+        expense: metrics.expense,
+        planned: metrics.planned,
+        records: JSON.parse(JSON.stringify(state.budgetRecords || []))
+      };
+      state.budgetRecords = [];
+      state.balance = 0;
+      state.viewingArchiveMonth = curKey;
+      render();
+      showToast(`Місяць ${formatMonthLabel(curKey)} перенесено в архів`);
+    }
+
+    function setViewingArchiveMonth(val) {
+      state.viewingArchiveMonth = val || "";
+      render();
     }
 
     function renderRoleHeader() {
@@ -838,15 +1147,14 @@
     function renderHome() {
       const isY = state.role === "Ю";
       const roleEmoji = isY ? "🎀" : "⌚";
-      const remainingShop =
-        state.shoppingItems.filter((i) => !i.done).length +
-        state.autoItems.filter((i) => !i.done).length;
+      const shopRem = getTotalShopRemaining();
+      const choresRem = state.homeChores.filter((c) => !c.done).length;
       const doneHabits = state.habits.filter((h) => h.done).length;
       const totalHabits = state.habits.length;
       const waterPercent = Math.min(100, Math.round((state.waterMl / state.waterGoalMl) * 100));
 
-      const expensesOnly = state.budgetRecords.filter((r) => r.kind === "expense" || r.kind === "income");
-      const recentHtml = expensesOnly
+      const recentHtml = state.budgetRecords
+        .filter((r) => r.kind === "expense" || r.kind === "income")
         .slice(0, 3)
         .map((item) => {
           const icon = item.author === "Ю" ? "🎀" : "⌚";
@@ -895,36 +1203,50 @@
           </div>
         </div>
 
-        <div class="balance-card">
+        <div class="balance-card" onclick="switchNav('budget')" style="cursor:pointer;">
           <div class="balance-top">
-            <span class="balance-caption">Спільний баланс пари</span>
+            <span class="balance-caption">Залишок бюджету (спільний)</span>
             <span class="together-pill">🎀 + ⌚ разом</span>
           </div>
           <div class="balance-amount">${formatUah(state.balance)}</div>
           <div class="balance-divider"></div>
-          <div class="jars-row" onclick="switchNav('budget')">
+          <div class="jars-row">
             <span>У банках заощаджень:</span>
             <span class="jars-value">${formatUah(state.savings)} →</span>
           </div>
         </div>
 
         <div class="mini-grid">
-          <div class="mini-card" onclick="switchNav('homeSpace')">
+          <div class="mini-card" onclick="openHomeTab('chores')">
             <div class="mini-header">
-              <span class="mini-icon">🏡</span>
-              <span class="mini-tag">БУДИНОК</span>
+              <span class="mini-icon">🧹</span>
+              <span class="mini-tag">СПРАВИ ВДОМА</span>
             </div>
-            <div class="mini-metric">${remainingShop} поз.</div>
-            <div class="mini-sub">Покупки та авто</div>
+            <div class="mini-metric">${choresRem} справ</div>
+            <div class="mini-sub">Залишилось виконати</div>
           </div>
 
-          <div class="mini-card" onclick="switchNav('habits')">
+          <div class="mini-card" onclick="openHomeTab('shopping')">
             <div class="mini-header">
-              <span class="mini-icon">${roleEmoji}</span>
-              <span class="mini-tag pink">МОЇ ЦІЛІ</span>
+              <span class="mini-icon">🛒</span>
+              <span class="mini-tag">ПОКУПКИ</span>
             </div>
-            <div class="mini-metric">${waterPercent}% води</div>
-            <div class="mini-sub">Звички: ${doneHabits} з ${totalHabits}</div>
+            <div class="mini-metric">${shopRem} поз.</div>
+            <div class="mini-sub">Продукти • Побут • Авто</div>
+          </div>
+        </div>
+
+        <div class="card" onclick="openMoreTab('habits')" style="cursor:pointer;">
+          <div class="section-head" style="margin-bottom:4px;">
+            <h2 class="section-title">Вода та звички 💧</h2>
+            <span class="sync-badge">${waterPercent}% води</span>
+          </div>
+          <div class="habit-bar-wrap">
+            <div class="habit-bar-fill" style="width:${waterPercent}%;"></div>
+          </div>
+          <div class="expense-item">
+            <span class="mini-sub">Випито: <strong>${state.waterMl} / ${state.waterGoalMl} мл</strong></span>
+            <span class="mini-sub">Звички: <strong>${doneHabits} з ${totalHabits}</strong> →</span>
           </div>
         </div>
 
@@ -941,72 +1263,219 @@
     }
 
     function renderHomeSpace() {
-      const tab = state.homeTab;
-      const list =
-        tab === "shopping"
-          ? state.shoppingItems
-          : tab === "auto"
-          ? state.autoItems
-          : state.homeChores;
+      const sec = state.homeSection;
+      let bodyHtml = "";
 
-      const placeholders = {
-        shopping: "Покупка (побут/продукти, напр. Кава, Серветки)",
-        auto: "Покупка або справа для авто (напр. Омивач, Заправка)",
-        chores: "Справа вдома (напр. Змінити постіль, Протерти пил)"
-      };
+      if (sec === "shopping") {
+        const sub = state.shopSubTab;
+        const list =
+          sub === "food"
+            ? state.shopFood
+            : sub === "household"
+            ? state.shopHousehold
+            : state.shopAuto;
 
-      const toggleFn =
-        tab === "shopping" ? "toggleShopping" : tab === "auto" ? "toggleAuto" : "toggleChore";
-      const delFn =
-        tab === "shopping" ? "deleteShopping" : tab === "auto" ? "deleteAuto" : "deleteChore";
+        const placeholders = {
+          food: "Продукт (напр. Молоко, Авокадо, Куряче філе)",
+          household: "Побутова річ (напр. Капсули для прання, Серветки)",
+          auto: "Для авто (напр. Омивач скла, Заправка)"
+        };
 
-      const rows = list
-        .map(
-          (item) => `
-          <div class="list-row">
-            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-              <button type="button" class="check-btn" onclick="${toggleFn}('${item.id}')">${item.done ? "✅" : "⬜"}</button>
-              <span class="expense-name ${item.done ? "done-text" : ""}">${escapeHtml(item.title)}</span>
+        const rows = list
+          .map(
+            (item) => `
+            <div class="list-row">
+              <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                <button type="button" class="check-btn" onclick="toggleShopItem('${sub}','${item.id}')">${item.done ? "✅" : "⬜"}</button>
+                <div style="min-width:0;">
+                  <div class="expense-name ${item.done ? "done-text" : ""}">${escapeHtml(item.title)}</div>
+                  ${item.fromMenu ? `<div class="expense-meta">З меню (${escapeHtml(item.fromMenu)})</div>` : ""}
+                </div>
+              </div>
+              <button type="button" class="del-mini" onclick="deleteShopItem('${sub}','${item.id}')">×</button>
             </div>
-            <button type="button" class="del-mini" onclick="${delFn}('${item.id}')">×</button>
-          </div>
-        `
-        )
-        .join("");
+          `
+          )
+          .join("");
 
-      return `
-        <div class="card sub-card">
-          <h2 class="section-title">Будинок 🏡</h2>
-          <div class="seg-tabs">
-            <button type="button" class="seg-btn ${tab === "shopping" ? "active" : ""}" onclick="setHomeTab('shopping')">Покупки (побут/продукти)</button>
-            <button type="button" class="seg-btn ${tab === "auto" ? "active" : ""}" onclick="setHomeTab('auto')">Авто</button>
-            <button type="button" class="seg-btn ${tab === "chores" ? "active" : ""}" onclick="setHomeTab('chores')">Справи вдома</button>
+        bodyHtml = `
+          <div class="seg-tabs-3">
+            <button type="button" class="seg-btn ${sub === "food" ? "active" : ""}" onclick="setShopSubTab('food')">Продукти (${state.shopFood.filter(i=>!i.done).length})</button>
+            <button type="button" class="seg-btn ${sub === "household" ? "active" : ""}" onclick="setShopSubTab('household')">Побут (${state.shopHousehold.filter(i=>!i.done).length})</button>
+            <button type="button" class="seg-btn ${sub === "auto" ? "active" : ""}" onclick="setShopSubTab('auto')">Авто (${state.shopAuto.filter(i=>!i.done).length})</button>
           </div>
 
-          <form class="sub-card" onsubmit="addHomeItem(event)">
-            <input type="text" id="homeItemInput" placeholder="${placeholders[tab]}" required />
-            <button type="submit" class="submit-btn">Додати запис</button>
+          <form class="sub-card" onsubmit="addShopItem(event)">
+            <input type="text" id="shopInput" placeholder="${placeholders[sub]}" required />
+            <button type="submit" class="submit-btn">Додати до списку</button>
           </form>
 
           <div class="expense-list" style="margin-top:4px;">
-            ${rows || '<div class="mini-sub">Тут поки порожньо. Додай перший запис вище.</div>'}
+            ${rows || '<div class="mini-sub">У цій категорії поки порожньо.</div>'}
           </div>
+        `;
+      } else if (sec === "menu") {
+        const dateKey = state.selectedMenuDate || getTodayDateKey();
+        const dayPlan = ensureMenuDay(dateKey);
+
+        const calMatches = state.calendarEvents.filter((ev) => {
+          const raw = (ev.dateStr || "").toLowerCase();
+          return raw.includes(dateKey) || (ev.isoDate && ev.isoDate === dateKey);
+        });
+        const allCalPreview =
+          calMatches.length > 0
+            ? calMatches.map((e) => `${e.title}${e.timeStr ? " (" + e.timeStr + ")" : ""}`).join(" • ")
+            : state.calendarEvents.length > 0
+            ? "Події в календарі: " + state.calendarEvents.slice(0, 2).map((e) => `${e.title} (${e.dateStr})`).join(" • ")
+            : "Подій на цю дату в календарі ще немає";
+
+        const mealDefs = [
+          { key: "breakfast", label: "🌅 Сніданок" },
+          { key: "lunch", label: "☀️ Обід" },
+          { key: "snack", label: "🍎 Перекус" },
+          { key: "dinner", label: "🌙 Вечеря" }
+        ];
+
+        const mealsHtml = mealDefs
+          .map((m) => {
+            const mealData = dayPlan[m.key] || { dishName: "", ingredients: [] };
+            const totalKcal = mealData.ingredients.reduce((s, ing) => s + Number(ing.kcal || 0), 0);
+            const totalP = mealData.ingredients.reduce((s, ing) => s + Number(ing.p || 0), 0);
+            const totalF = mealData.ingredients.reduce((s, ing) => s + Number(ing.f || 0), 0);
+            const totalC = mealData.ingredients.reduce((s, ing) => s + Number(ing.c || 0), 0);
+
+            const ingListHtml = mealData.ingredients
+              .map(
+                (ing) => `
+                <div class="ing-row">
+                  <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+                    <button type="button" class="check-btn" onclick="toggleMealIngToShop('${dateKey}','${m.key}','${ing.id}')" title="Перенести в покупки">${ing.selectedForShop ? "✅" : "⬜"}</button>
+                    <div style="min-width:0;">
+                      <span style="font-weight:700;">${escapeHtml(ing.name)}</span>
+                      ${ing.qty ? `<span style="color:var(--text-secondary);"> — ${escapeHtml(ing.qty)}</span>` : ""}
+                      <div class="ing-kbju">${ing.kcal} ккал • Б ${ing.p} / Ж ${ing.f} / В ${ing.c}</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:4px;">
+                    <button type="button" class="soft-btn" style="padding:5px 8px;font-size:11px;" onclick="sendSingleIngToFood('${dateKey}','${m.key}','${ing.id}')">+ В продукти</button>
+                    <button type="button" class="del-mini" onclick="deleteMealIng('${dateKey}','${m.key}','${ing.id}')">×</button>
+                  </div>
+                </div>
+              `
+              )
+              .join("");
+
+            return `
+              <div class="meal-block">
+                <div class="meal-header">
+                  <span class="meal-title">${m.label}</span>
+                  <span class="kbju-pill">${Math.round(totalKcal)} ккал • Б ${totalP.toFixed(1)} Ж ${totalF.toFixed(1)} В ${totalC.toFixed(1)}</span>
+                </div>
+
+                <div>
+                  <div class="expense-meta" style="margin-bottom:4px;">Підзаголовок — назва страви:</div>
+                  <input
+                    type="text"
+                    value="${escapeHtml(mealData.dishName)}"
+                    placeholder="Назва страви (напр. Вівсянка з ягодами, Курячий крем-суп)"
+                    onchange="updateDishName('${dateKey}','${m.key}',this.value)"
+                  />
+                  ${mealData.dishName ? `<div class="dish-subtitle" style="margin-top:6px;">🍽️ ${escapeHtml(mealData.dishName)}</div>` : ""}
+                </div>
+
+                <div class="expense-meta">Інгредієнти та КБЖВ (обирай галочкою — автоматично перенесуться в «Продукти»):</div>
+                <div class="expense-list">
+                  ${ingListHtml || '<div class="mini-sub">Інгредієнтів ще немає. Додай перший нижче.</div>'}
+                </div>
+
+                <form class="sub-card" style="gap:6px;margin-top:2px;" onsubmit="addMealIngredient(event,'${dateKey}','${m.key}')">
+                  <div class="input-row-4">
+                    <input type="text" class="compact-input" id="ingName_${m.key}" placeholder="Інгредієнт (напр. Яйця)" required />
+                    <input type="number" class="compact-input" id="ingKcal_${m.key}" placeholder="Ккал" step="any" />
+                    <input type="number" class="compact-input" id="ingP_${m.key}" placeholder="Б (г)" step="any" />
+                    <input type="number" class="compact-input" id="ingFC_${m.key}" placeholder="Ж/В (г)" step="any" />
+                  </div>
+                  <div class="input-row">
+                    <input type="text" class="compact-input" id="ingQty_${m.key}" placeholder="Кількість (напр. 2 шт, 150 г)" />
+                    <button type="submit" class="pink-btn">+ Додати інгредієнт</button>
+                  </div>
+                </form>
+
+                ${
+                  mealData.ingredients.length > 0
+                    ? `<button type="button" class="soft-btn" onclick="transferAllMealToFood('${dateKey}','${m.key}')">🛒 Перенести всі інгредієнти у «Продукти»</button>`
+                    : ""
+                }
+              </div>
+            `;
+          })
+          .join("");
+
+        bodyHtml = `
+          <div class="card" style="background:#faf8f6;padding:12px;">
+            <div class="expense-meta" style="margin-bottom:6px;">Дата меню (підтягнуто календар):</div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <input type="date" id="menuDatePicker" value="${dateKey}" onchange="setMenuDate(this.value)" />
+              <button type="button" class="soft-btn" onclick="setMenuDate('${getTodayDateKey()}')">Сьогодні</button>
+            </div>
+            <div class="expense-meta" style="margin-top:8px;">📅 ${escapeHtml(allCalPreview)}</div>
+          </div>
+          ${mealsHtml}
+        `;
+      } else {
+        const rows = state.homeChores
+          .map(
+            (ch) => `
+            <div class="list-row">
+              <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                <button type="button" class="check-btn" onclick="toggleChore('${ch.id}')">${ch.done ? "✅" : "⬜"}</button>
+                <span class="expense-name ${ch.done ? "done-text" : ""}">${escapeHtml(ch.title)}</span>
+              </div>
+              <button type="button" class="del-mini" onclick="deleteChore('${ch.id}')">×</button>
+            </div>
+          `
+          )
+          .join("");
+
+        bodyHtml = `
+          <form class="sub-card" onsubmit="addChore(event)">
+            <input type="text" id="choreInput" placeholder="Нова справа вдома (напр. Змінити постіль, Протерти пил)" required />
+            <button type="submit" class="submit-btn">Додати справу</button>
+          </form>
+          <div class="expense-list" style="margin-top:4px;">
+            ${rows || '<div class="mini-sub">Справ вдома поки немає. Додай першу вище.</div>'}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="card sub-card">
+          <h2 class="section-title">Дім 🏡</h2>
+          <div class="seg-tabs-3">
+            <button type="button" class="seg-btn ${sec === "shopping" ? "active" : ""}" onclick="setHomeSection('shopping')">🛒 Покупки</button>
+            <button type="button" class="seg-btn ${sec === "menu" ? "active" : ""}" onclick="setHomeSection('menu')">🍽️ Меню</button>
+            <button type="button" class="seg-btn ${sec === "chores" ? "active" : ""}" onclick="setHomeSection('chores')">🧹 Справи вдома</button>
+          </div>
+          ${bodyHtml}
         </div>
       `;
     }
 
     function renderBudget() {
-      const incomeSum = state.budgetRecords
-        .filter((r) => r.kind === "income")
-        .reduce((acc, r) => acc + Number(r.amount || 0), 0);
-      const expenseSum = state.budgetRecords
-        .filter((r) => r.kind === "expense")
-        .reduce((acc, r) => acc + Number(r.amount || 0), 0);
-      const plannedSum = state.budgetRecords
-        .filter((r) => r.kind === "planned")
-        .reduce((acc, r) => acc + Number(r.amount || 0), 0);
+      syncCalendarMonthRollover();
+      const curMonthKey = state.activeBudgetMonth || getCurrentMonthKey();
+      const archiveKeys = Object.keys(state.budgetArchive || {}).sort().reverse();
+      const isArchiveView = Boolean(state.viewingArchiveMonth && state.budgetArchive[state.viewingArchiveMonth]);
+      const archivedEntry = isArchiveView ? state.budgetArchive[state.viewingArchiveMonth] : null;
 
-      const rows = state.budgetRecords
+      const activeRecords = isArchiveView ? (archivedEntry.records || []) : state.budgetRecords;
+      const metrics = getMonthMetrics(activeRecords);
+      const displayedBalance = isArchiveView ? Number(archivedEntry.balance || 0) : Number(state.balance || 0);
+      const displayedMonthLabel = isArchiveView
+        ? `${formatMonthLabel(archivedEntry.monthKey)} (Архів)`
+        : `${formatMonthLabel(curMonthKey)} (Поточний)`;
+
+      const rows = activeRecords
         .map((item) => {
           const kindLabels = {
             income: "Надходження (+)",
@@ -1018,7 +1487,7 @@
             <div class="list-row">
               <div style="display:flex;align-items:center;gap:8px;min-width:0;">
                 ${
-                  item.kind === "planned"
+                  item.kind === "planned" && !isArchiveView
                     ? `<button type="button" class="check-btn" onclick="toggleBudgetRecord('${item.id}')">${item.done ? "✅" : "⬜"}</button>`
                     : ""
                 }
@@ -1031,23 +1500,45 @@
                 <span class="expense-sum ${isIncome ? "income" : ""}">
                   ${isIncome ? "+" : item.kind === "expense" ? "-" : ""}${formatUah(Math.abs(item.amount))}
                 </span>
-                <button type="button" class="del-mini" onclick="deleteBudgetRecord('${item.id}')">×</button>
+                ${!isArchiveView ? `<button type="button" class="del-mini" onclick="deleteBudgetRecord('${item.id}')">×</button>` : ""}
               </div>
             </div>
           `;
         })
         .join("");
 
+      const archiveOptions = archiveKeys
+        .map((k) => `<option value="${escapeHtml(k)}" ${state.viewingArchiveMonth === k ? "selected" : ""}>Архів: ${escapeHtml(formatMonthLabel(k))}</option>`)
+        .join("");
+
       return `
+        <div class="card sub-card" style="padding:12px 14px;">
+          <div class="section-head" style="margin-bottom:4px;">
+            <span class="sub-section-title">📅 ${escapeHtml(displayedMonthLabel)}</span>
+            <span class="sync-badge">Заощадження сталі</span>
+          </div>
+          <div class="input-row">
+            <select onchange="setViewingArchiveMonth(this.value)">
+              <option value="">Поточний місяць (${escapeHtml(formatMonthLabel(curMonthKey))})</option>
+              ${archiveOptions}
+            </select>
+            ${
+              !isArchiveView
+                ? `<button type="button" class="soft-btn" onclick="archiveCurrentMonthNow()">Закрити в архів</button>`
+                : `<button type="button" class="soft-btn" onclick="setViewingArchiveMonth('')">До поточного</button>`
+            }
+          </div>
+        </div>
+
         <div class="balance-card">
           <div class="balance-top">
-            <span class="balance-caption">Спільний баланс пари</span>
+            <span class="balance-caption">${isArchiveView ? "Залишок за місяць (архів)" : "Залишок бюджету за місяць"}</span>
             <span class="together-pill">🎀 + ⌚ разом</span>
           </div>
-          <div class="balance-amount">${formatUah(state.balance)}</div>
+          <div class="balance-amount">${formatUah(displayedBalance)}</div>
           <div class="balance-divider"></div>
           <div class="jars-row">
-            <span>У банках заощаджень:</span>
+            <span>Сталі заощадження (не обнуляються):</span>
             <span class="jars-value">${formatUah(state.savings)}</span>
           </div>
         </div>
@@ -1055,34 +1546,37 @@
         <div class="card">
           <div class="budget-stats-grid">
             <div class="stat-tile">
-              <div class="stat-label">Надходження</div>
-              <div class="stat-val green">+${formatUah(incomeSum)}</div>
+              <div class="stat-label">Надходження за місяць</div>
+              <div class="stat-val green">+${formatUah(metrics.income)}</div>
             </div>
             <div class="stat-tile">
-              <div class="stat-label">Витрати</div>
-              <div class="stat-val">-${formatUah(expenseSum)}</div>
+              <div class="stat-label">Витрати за місяць</div>
+              <div class="stat-val">-${formatUah(metrics.expense)}</div>
             </div>
             <div class="stat-tile">
               <div class="stat-label">Заплановані витрати</div>
-              <div class="stat-val pink">${formatUah(plannedSum)}</div>
+              <div class="stat-val pink">${formatUah(metrics.planned)}</div>
             </div>
             <div class="stat-tile">
-              <div class="stat-label">Заощадження</div>
+              <div class="stat-label">Заощадження (сталі)</div>
               <div class="stat-val green">${formatUah(state.savings)}</div>
             </div>
           </div>
         </div>
 
+        ${
+          !isArchiveView
+            ? `
         <div class="card sub-card">
-          <h2 class="section-title">Редагувати баланс та заощадження 🏦</h2>
+          <h2 class="section-title">Редагувати залишок та заощадження 🏦</h2>
           <form class="sub-card" onsubmit="saveManualTotals(event)">
             <div class="input-row">
               <div>
-                <div class="expense-meta" style="margin-bottom:4px;">Спільний баланс (₴)</div>
+                <div class="expense-meta" style="margin-bottom:4px;">Залишок місяця (₴)</div>
                 <input type="number" id="manualBalanceInput" value="${state.balance}" step="any" required />
               </div>
               <div>
-                <div class="expense-meta" style="margin-bottom:4px;">Заощадження (₴)</div>
+                <div class="expense-meta" style="margin-bottom:4px;">Заощадження (сталі, ₴)</div>
                 <input type="number" id="manualSavingsInput" value="${state.savings}" step="any" required />
               </div>
             </div>
@@ -1091,7 +1585,7 @@
         </div>
 
         <div class="card sub-card">
-          <h2 class="section-title">Додати запис у бюджет 💳</h2>
+          <h2 class="section-title">Додати запис у бюджет (${escapeHtml(formatMonthLabel(curMonthKey))}) 💳</h2>
           <form class="sub-card" onsubmit="addBudgetRecord(event)">
             <input type="text" id="budgetTitleInput" placeholder="Назва (напр. Зарплата, Оренда, Страховка)" required />
             <div class="input-row">
@@ -1105,11 +1599,14 @@
             <button type="submit" class="submit-btn">Зберегти запис</button>
           </form>
         </div>
+        `
+            : ""
+        }
 
         <div class="card sub-card">
-          <h2 class="section-title">Записи бюджету</h2>
+          <h2 class="section-title">Записи бюджету • ${escapeHtml(displayedMonthLabel)}</h2>
           <div class="expense-list">
-            ${rows || '<div class="mini-sub">Записів поки немає.</div>'}
+            ${rows || '<div class="mini-sub">Записів за цей місяць поки немає.</div>'}
           </div>
         </div>
       `;
@@ -1121,20 +1618,23 @@
       const headingText = isMe ? "Я 🎀" : "Він ⌚";
 
       const rows = list
-        .map(
-          (w) => `
-          <div class="list-row">
-            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-              <button type="button" class="check-btn" onclick="toggleWishlist('${w.id}')">${w.done ? "✅" : "⬜"}</button>
-              <div style="min-width:0;">
-                <div class="expense-name ${w.done ? "done-text" : ""}">${escapeHtml(w.title)}</div>
-                ${w.price ? `<div class="expense-meta">${formatUah(w.price)}</div>` : ""}
+        .map((w) => {
+          const safeUrl = sanitizeUrl(w.link);
+          return `
+            <div class="wish-card-row">
+              <div style="display:flex;align-items:flex-start;gap:8px;min-width:0;">
+                <button type="button" class="check-btn" onclick="toggleWishlist('${w.id}')">${w.done ? "✅" : "⬜"}</button>
+                ${w.photo ? `<img class="media-thumb" src="${escapeHtml(w.photo)}" alt="${escapeHtml(w.title)}" />` : ""}
+                <div style="min-width:0;">
+                  <div class="expense-name ${w.done ? "done-text" : ""}">${escapeHtml(w.title)}</div>
+                  ${w.price ? `<div class="expense-meta">${formatUah(w.price)}</div>` : ""}
+                  ${safeUrl ? `<a class="wish-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">🔗 Відкрити посилання</a>` : ""}
+                </div>
               </div>
+              <button type="button" class="del-mini" onclick="deleteWishlist('${w.id}')">×</button>
             </div>
-            <button type="button" class="del-mini" onclick="deleteWishlist('${w.id}')">×</button>
-          </div>
-        `
-        )
+          `;
+        })
         .join("");
 
       return `
@@ -1146,8 +1646,16 @@
           </div>
 
           <form class="sub-card" onsubmit="addWishlistItem(event)">
-            <input type="text" id="wishTitleInput" placeholder="Бажаний подарунок (${headingText})" required />
-            <input type="number" id="wishPriceInput" placeholder="Орієнтовна ціна в ₴ (необов'язково)" step="any" />
+            <input type="text" id="wishTitleInput" placeholder="Назва подарунка (${headingText})" required />
+            <div class="input-row">
+              <input type="number" id="wishPriceInput" placeholder="Ціна в ₴" step="any" />
+              <input type="url" id="wishLinkInput" placeholder="Посилання (https://...)" />
+            </div>
+            <div class="input-row">
+              <input type="url" id="wishPhotoUrlInput" placeholder="URL фото (або файл нижче)" />
+              <input type="file" id="wishPhotoFileInput" accept="image/*" onchange="handleWishFile(event)" />
+            </div>
+            ${pendingWishPhoto ? `<div class="expense-meta">📷 Фото обрано та готове до збереження</div>` : ""}
             <button type="submit" class="submit-btn">Додати у вішліст (${headingText})</button>
           </form>
 
@@ -1158,13 +1666,14 @@
       `;
     }
 
-    function renderTrips() {
+    function renderTripsContent() {
       const rows = state.trips
         .map(
           (t) => `
-          <div class="list-row">
-            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+          <div class="wish-card-row">
+            <div style="display:flex;align-items:flex-start;gap:8px;min-width:0;">
               <button type="button" class="check-btn" onclick="toggleTrip('${t.id}')">${t.done ? "✅" : "⬜"}</button>
+              ${t.photo ? `<img class="media-thumb" src="${escapeHtml(t.photo)}" alt="${escapeHtml(t.title)}" />` : ""}
               <div style="min-width:0;">
                 <div class="expense-name ${t.done ? "done-text" : ""}">${escapeHtml(t.title)}</div>
                 <div class="expense-meta">${escapeHtml(t.dates)}${t.note ? " • " + escapeHtml(t.note) : ""}</div>
@@ -1177,24 +1686,26 @@
         .join("");
 
       return `
-        <div class="card sub-card">
-          <h2 class="section-title">Подорожі ✈️</h2>
-          <form class="sub-card" onsubmit="addTrip(event)">
-            <input type="text" id="tripTitleInput" placeholder="Місто або країна (напр. Львів, Карпати, Рим)" required />
-            <div class="input-row">
-              <input type="text" id="tripDatesInput" placeholder="Дати або період" />
-              <input type="text" id="tripNoteInput" placeholder="Нотатка (готель, квитки)" />
-            </div>
-            <button type="submit" class="submit-btn">Додати подорож</button>
-          </form>
-          <div class="expense-list" style="margin-top:4px;">
-            ${rows || '<div class="mini-sub">Подорожей поки немає. Додай першу ідею вище.</div>'}
+        <form class="sub-card" onsubmit="addTrip(event)">
+          <input type="text" id="tripTitleInput" placeholder="Місце або країна (напр. Львів, Карпати, Рим)" required />
+          <div class="input-row">
+            <input type="text" id="tripDatesInput" placeholder="Дати або період" />
+            <input type="text" id="tripNoteInput" placeholder="Нотатка (готель, квитки)" />
           </div>
+          <div class="input-row">
+            <input type="url" id="tripPhotoUrlInput" placeholder="Посилання на фото місця" />
+            <input type="file" id="tripPhotoFileInput" accept="image/*" onchange="handleTripFile(event)" />
+          </div>
+          ${pendingTripPhoto ? `<div class="expense-meta">📷 Фото місця прикріплено</div>` : ""}
+          <button type="submit" class="submit-btn">Додати місце в подорожі</button>
+        </form>
+        <div class="expense-list" style="margin-top:4px;">
+          ${rows || '<div class="mini-sub">Місць у подорожах поки немає. Додай перше місце вище.</div>'}
         </div>
       `;
     }
 
-    function renderCalendar() {
+    function renderCalendarContent() {
       const rows = state.calendarEvents
         .map(
           (ev) => `
@@ -1213,24 +1724,21 @@
         .join("");
 
       return `
-        <div class="card sub-card">
-          <h2 class="section-title">Календар подій 📅</h2>
-          <form class="sub-card" onsubmit="addEvent(event)">
-            <input type="text" id="eventTitleInput" placeholder="Подія, зустріч або важлива дата" required />
-            <div class="input-row">
-              <input type="text" id="eventDateInput" placeholder="Дата (напр. 14 лютого, П'ятниця)" required />
-              <input type="text" id="eventTimeInput" placeholder="Час (напр. 19:00)" />
-            </div>
-            <button type="submit" class="submit-btn">Додати в календар</button>
-          </form>
-          <div class="expense-list" style="margin-top:4px;">
-            ${rows || '<div class="mini-sub">Подій у календарі поки немає.</div>'}
+        <form class="sub-card" onsubmit="addEvent(event)">
+          <input type="text" id="eventTitleInput" placeholder="Подія, зустріч або важлива дата" required />
+          <div class="input-row">
+            <input type="date" id="eventDateInput" required />
+            <input type="text" id="eventTimeInput" placeholder="Час (напр. 19:00)" />
           </div>
+          <button type="submit" class="submit-btn">Додати в календар</button>
+        </form>
+        <div class="expense-list" style="margin-top:4px;">
+          ${rows || '<div class="mini-sub">Подій у календарі поки немає.</div>'}
         </div>
       `;
     }
 
-    function renderHabits() {
+    function renderHabitsContent() {
       const waterPercent = Math.min(100, Math.round((state.waterMl / state.waterGoalMl) * 100));
       const habitRows = state.habits
         .map(
@@ -1247,9 +1755,9 @@
         .join("");
 
       return `
-        <div class="card">
+        <div class="card" style="background:#faf8f6;padding:12px;">
           <div class="section-head">
-            <h2 class="section-title">Водний баланс 💧</h2>
+            <span class="sub-section-title">Вода звичка 💧</span>
             <span class="sync-badge">${state.waterMl} / ${state.waterGoalMl} мл (${waterPercent}%)</span>
           </div>
           <div class="habit-bar-wrap">
@@ -1261,17 +1769,51 @@
           </div>
         </div>
 
-        <div class="card sub-card">
-          <h2 class="section-title">Щоденні звички ✨</h2>
-          <form class="sub-card" onsubmit="addHabit(event)">
-            <input type="text" id="habitInput" placeholder="Нова звичка (напр. 10 000 кроків, Йога)" required />
-            <button type="submit" class="submit-btn">Додати звичку</button>
-          </form>
-          <div class="expense-list" style="margin-top:4px;">
-            ${habitRows || '<div class="mini-sub">Звичок поки немає. Додай першу звичку вище.</div>'}
-          </div>
+        <form class="sub-card" onsubmit="addHabit(event)">
+          <input type="text" id="habitInput" placeholder="Нова звичка (напр. 10 000 кроків, Йога)" required />
+          <button type="submit" class="submit-btn">Додати звичку</button>
+        </form>
+        <div class="expense-list" style="margin-top:4px;">
+          ${habitRows || '<div class="mini-sub">Звичок поки немає. Додай першу звичку вище.</div>'}
         </div>
       `;
+    }
+
+    function renderMore() {
+      const m = state.moreSection;
+      const titles = {
+        trips: "Подорожі ✈️",
+        calendar: "Календар подій 📅",
+        habits: "Звички ✨"
+      };
+      return `
+        <div class="card sub-card">
+          <h2 class="section-title">Ще • ${titles[m] || "Розділи"}</h2>
+          <div class="more-menu-grid">
+            <button type="button" class="more-tile ${m === "trips" ? "active" : ""}" onclick="setMoreSection('trips')">
+              <span>✈️</span>
+              <span>Подорожі</span>
+            </button>
+            <button type="button" class="more-tile ${m === "calendar" ? "active" : ""}" onclick="setMoreSection('calendar')">
+              <span>📅</span>
+              <span>Календар</span>
+            </button>
+            <button type="button" class="more-tile ${m === "habits" ? "active" : ""}" onclick="setMoreSection('habits')">
+              <span>✨</span>
+              <span>Звички</span>
+            </button>
+          </div>
+          ${m === "trips" ? renderTripsContent() : m === "calendar" ? renderCalendarContent() : renderHabitsContent()}
+        </div>
+      `;
+    }
+
+    function sanitizeUrl(url) {
+      const trimmed = String(url || "").trim();
+      if (!trimmed) return "";
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      if (/^[\w.-]+\.[a-z]{2,}/i.test(trimmed)) return "https://" + trimmed;
+      return "";
     }
 
     function render() {
@@ -1286,9 +1828,7 @@
       else if (state.nav === "homeSpace") root.innerHTML = renderHomeSpace();
       else if (state.nav === "budget") root.innerHTML = renderBudget();
       else if (state.nav === "wishlist") root.innerHTML = renderWishlist();
-      else if (state.nav === "trips") root.innerHTML = renderTrips();
-      else if (state.nav === "calendar") root.innerHTML = renderCalendar();
-      else if (state.nav === "habits") root.innerHTML = renderHabits();
+      else if (state.nav === "more") root.innerHTML = renderMore();
 
       saveState();
     }
@@ -1299,13 +1839,154 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function setHomeTab(tab) {
-      state.homeTab = tab;
+    function openHomeTab(sec) {
+      state.nav = "homeSpace";
+      state.homeSection = sec;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openMoreTab(sec) {
+      state.nav = "more";
+      state.moreSection = sec;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setHomeSection(sec) {
+      state.homeSection = sec;
+      render();
+    }
+
+    function setShopSubTab(sub) {
+      state.shopSubTab = sub;
+      render();
+    }
+
+    function setMoreSection(sec) {
+      state.moreSection = sec;
       render();
     }
 
     function setWishlistTab(tab) {
       state.wishlistTab = tab;
+      pendingWishPhoto = "";
+      render();
+    }
+
+    function setMenuDate(dateVal) {
+      if (!dateVal) return;
+      state.selectedMenuDate = dateVal;
+      ensureMenuDay(dateVal);
+      render();
+    }
+
+    function updateDishName(dateKey, mealKey, val) {
+      const dayPlan = ensureMenuDay(dateKey);
+      dayPlan[mealKey].dishName = val;
+      saveState();
+      render();
+    }
+
+    function addMealIngredient(e, dateKey, mealKey) {
+      e.preventDefault();
+      const nameEl = document.getElementById(`ingName_${mealKey}`);
+      const kcalEl = document.getElementById(`ingKcal_${mealKey}`);
+      const pEl = document.getElementById(`ingP_${mealKey}`);
+      const fcEl = document.getElementById(`ingFC_${mealKey}`);
+      const qtyEl = document.getElementById(`ingQty_${mealKey}`);
+
+      const name = (nameEl.value || "").trim();
+      if (!name) return;
+
+      const kcal = parseFloat(kcalEl.value || "0") || 0;
+      const p = parseFloat(pEl.value || "0") || 0;
+      const fcParts = String(fcEl.value || "0").split(/[\/,;\s]+/);
+      const f = parseFloat(fcParts[0] || "0") || 0;
+      const c = parseFloat(fcParts[1] || "0") || 0;
+      const qty = (qtyEl.value || "").trim();
+
+      const dayPlan = ensureMenuDay(dateKey);
+
+      dayPlan[mealKey].ingredients.push({
+        id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
+        name,
+        qty,
+        kcal,
+        p,
+        f,
+        c,
+        selectedForShop: false
+      });
+
+      render();
+      showToast("Інгредієнт додано");
+    }
+
+    function toggleMealIngToShop(dateKey, mealKey, ingId) {
+      const dayPlan = ensureMenuDay(dateKey);
+      const ing = dayPlan[mealKey].ingredients.find((x) => x.id === ingId);
+      if (!ing) return;
+      ing.selectedForShop = !ing.selectedForShop;
+      if (ing.selectedForShop) {
+        const label = ing.qty ? `${ing.name} (${ing.qty})` : ing.name;
+        const exists = state.shopFood.some((i) => i.title.toLowerCase() === label.toLowerCase());
+        if (!exists) {
+          state.shopFood.unshift({
+            id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
+            title: label,
+            fromMenu: dayPlan[mealKey].dishName || "Меню",
+            done: false
+          });
+        }
+        showToast("Перенесено в «Продукти»");
+      }
+      render();
+    }
+
+    function sendSingleIngToFood(dateKey, mealKey, ingId) {
+      const dayPlan = ensureMenuDay(dateKey);
+      const ing = dayPlan[mealKey].ingredients.find((x) => x.id === ingId);
+      if (!ing) return;
+      ing.selectedForShop = true;
+      const label = ing.qty ? `${ing.name} (${ing.qty})` : ing.name;
+      const exists = state.shopFood.some((i) => i.title.toLowerCase() === label.toLowerCase());
+      if (!exists) {
+        state.shopFood.unshift({
+          id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
+          title: label,
+          fromMenu: dayPlan[mealKey].dishName || "Меню",
+          done: false
+        });
+      }
+      render();
+      showToast("Додано у список «Продукти»");
+    }
+
+    function transferAllMealToFood(dateKey, mealKey) {
+      const dayPlan = ensureMenuDay(dateKey);
+      let addedCount = 0;
+      dayPlan[mealKey].ingredients.forEach((ing) => {
+        ing.selectedForShop = true;
+        const label = ing.qty ? `${ing.name} (${ing.qty})` : ing.name;
+        const exists = state.shopFood.some((i) => i.title.toLowerCase() === label.toLowerCase());
+        if (!exists) {
+          state.shopFood.unshift({
+            id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
+            title: label,
+            fromMenu: dayPlan[mealKey].dishName || "Меню",
+            done: false
+          });
+          addedCount++;
+        }
+      });
+      render();
+      showToast(addedCount > 0 ? `Додано ${addedCount} поз. у «Продукти»` : "Інгредієнти вже в «Продуктах»");
+    }
+
+    function deleteMealIng(dateKey, mealKey, ingId) {
+      const dayPlan = ensureMenuDay(dateKey);
+      dayPlan[mealKey].ingredients = dayPlan[mealKey].ingredients.filter((x) => x.id !== ingId);
       render();
     }
 
@@ -1319,37 +2000,38 @@
       render();
     }
 
-    function addHomeItem(e) {
+    function addShopItem(e) {
       e.preventDefault();
-      const input = document.getElementById("homeItemInput");
+      const input = document.getElementById("shopInput");
       const title = input.value.trim();
       if (!title) return;
       const item = { id: String(Date.now()), title, done: false };
-      if (state.homeTab === "shopping") state.shoppingItems.unshift(item);
-      else if (state.homeTab === "auto") state.autoItems.unshift(item);
-      else state.homeChores.unshift(item);
+      if (state.shopSubTab === "food") state.shopFood.unshift(item);
+      else if (state.shopSubTab === "household") state.shopHousehold.unshift(item);
+      else state.shopAuto.unshift(item);
       render();
     }
 
-    function toggleShopping(id) {
-      const it = state.shoppingItems.find((x) => x.id === id);
+    function toggleShopItem(sub, id) {
+      const arr = sub === "food" ? state.shopFood : sub === "household" ? state.shopHousehold : state.shopAuto;
+      const it = arr.find((x) => x.id === id);
       if (it) it.done = !it.done;
       render();
     }
 
-    function deleteShopping(id) {
-      state.shoppingItems = state.shoppingItems.filter((x) => x.id !== id);
+    function deleteShopItem(sub, id) {
+      if (sub === "food") state.shopFood = state.shopFood.filter((x) => x.id !== id);
+      else if (sub === "household") state.shopHousehold = state.shopHousehold.filter((x) => x.id !== id);
+      else state.shopAuto = state.shopAuto.filter((x) => x.id !== id);
       render();
     }
 
-    function toggleAuto(id) {
-      const it = state.autoItems.find((x) => x.id === id);
-      if (it) it.done = !it.done;
-      render();
-    }
-
-    function deleteAuto(id) {
-      state.autoItems = state.autoItems.filter((x) => x.id !== id);
+    function addChore(e) {
+      e.preventDefault();
+      const input = document.getElementById("choreInput");
+      const title = input.value.trim();
+      if (!title) return;
+      state.homeChores.unshift({ id: String(Date.now()), title, done: false });
       render();
     }
 
@@ -1371,6 +2053,7 @@
       state.balance = Number.isNaN(b) ? 0 : b;
       state.savings = Number.isNaN(s) ? 0 : s;
       render();
+      showToast("Суми оновлено");
     }
 
     function addBudgetRecord(e) {
@@ -1415,14 +2098,66 @@
       render();
     }
 
+    function compressImageFile(file, callback) {
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          const maxSide = 480;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxSide) {
+            h = Math.round((h * maxSide) / w);
+            w = maxSide;
+          } else if (h > maxSide) {
+            w = Math.round((w * maxSide) / h);
+            h = maxSide;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL("image/jpeg", 0.72));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleTripFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, (dataUrl) => {
+        pendingTripPhoto = dataUrl;
+        showToast("Фото місця додано");
+      });
+    }
+
+    function handleWishFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, (dataUrl) => {
+        pendingWishPhoto = dataUrl;
+        showToast("Фото подарунка додано");
+      });
+    }
+
     function addWishlistItem(e) {
       e.preventDefault();
       const title = document.getElementById("wishTitleInput").value.trim();
       const price = Math.abs(parseFloat(document.getElementById("wishPriceInput").value || "0"));
+      const link = document.getElementById("wishLinkInput").value.trim();
+      const photoUrl = document.getElementById("wishPhotoUrlInput").value.trim();
       if (!title) return;
-      const item = { id: String(Date.now()), title, price, done: false };
+
+      const photo = pendingWishPhoto || sanitizeUrl(photoUrl) || "";
+      const item = { id: String(Date.now()), title, price, link, photo, done: false };
+
       if (state.wishlistTab === "me") state.wishlistMe.unshift(item);
       else state.wishlistHim.unshift(item);
+
+      pendingWishPhoto = "";
       render();
     }
 
@@ -1447,8 +2182,12 @@
       const title = document.getElementById("tripTitleInput").value.trim();
       const dates = document.getElementById("tripDatesInput").value.trim() || "Дати уточнюються";
       const note = document.getElementById("tripNoteInput").value.trim();
+      const photoUrl = document.getElementById("tripPhotoUrlInput").value.trim();
       if (!title) return;
-      state.trips.unshift({ id: String(Date.now()), title, dates, note, done: false });
+
+      const photo = pendingTripPhoto || sanitizeUrl(photoUrl) || "";
+      state.trips.unshift({ id: String(Date.now()), title, dates, note, photo, done: false });
+      pendingTripPhoto = "";
       render();
     }
 
@@ -1466,10 +2205,20 @@
     function addEvent(e) {
       e.preventDefault();
       const title = document.getElementById("eventTitleInput").value.trim();
-      const dateStr = document.getElementById("eventDateInput").value.trim();
+      const isoDate = document.getElementById("eventDateInput").value.trim();
       const timeStr = document.getElementById("eventTimeInput").value.trim();
-      if (!title || !dateStr) return;
-      state.calendarEvents.unshift({ id: String(Date.now()), title, dateStr, timeStr, done: false });
+      if (!title || !isoDate) return;
+
+      const parts = isoDate.split("-");
+      const formatted = parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : isoDate;
+      state.calendarEvents.unshift({
+        id: String(Date.now()),
+        title,
+        isoDate,
+        dateStr: formatted,
+        timeStr,
+        done: false
+      });
       render();
     }
 
@@ -1510,6 +2259,7 @@
       const titleEl = document.getElementById("modalTitle");
       const titleInput = document.getElementById("modalTitleInput");
       const budgetRow = document.getElementById("modalBudgetRow");
+      const shopCatRow = document.getElementById("modalShopCatRow");
 
       titleInput.value = "";
       document.getElementById("modalAmountInput").value = "";
@@ -1518,10 +2268,12 @@
         titleEl.textContent = "Нова витрата 💸";
         titleInput.placeholder = "Назва (наприклад: Сільпо, Кава)";
         budgetRow.style.display = "grid";
+        shopCatRow.style.display = "none";
       } else {
         titleEl.textContent = "Нова покупка 🛍️";
-        titleInput.placeholder = "Що купити (наприклад: Вода, Фрукти)";
+        titleInput.placeholder = "Що купити (наприклад: Вода, Серветки)";
         budgetRow.style.display = "none";
+        shopCatRow.style.display = "block";
       }
 
       modal.classList.add("open");
@@ -1561,11 +2313,11 @@
           });
         }
       } else {
-        state.shoppingItems.unshift({
-          id: String(Date.now()),
-          title,
-          done: false
-        });
+        const shopCat = document.getElementById("modalShopCatInput").value;
+        const newItem = { id: String(Date.now()), title, done: false };
+        if (shopCat === "household") state.shopHousehold.unshift(newItem);
+        else if (shopCat === "auto") state.shopAuto.unshift(newItem);
+        else state.shopFood.unshift(newItem);
       }
 
       closeQuickModal();
@@ -1585,3 +2337,4 @@
   </script>
 </body>
 </html>
+
